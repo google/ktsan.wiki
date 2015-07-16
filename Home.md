@@ -15,10 +15,12 @@ To symbolize the reports you may use our [symbolizer script](https://code.google
 The example of usage can be found on [kasan homepage](https://github.com/google/kasan/wiki).
 
 
-# Building
+# Building And Running
+
+## Building GCC
 
 Since ktsan uses compiler instrumentation, a custom GCC is required.
-You can get the gcc path [here](https://github.com/xairy/kernel-sanitizers/blob/master/ktsan.gcc.patch).
+You can get the gcc patch [here](https://github.com/xairy/kernel-sanitizers/blob/master/ktsan.gcc.patch).
 
 ```
 svn checkout svn://gcc.gnu.org/svn/gcc/trunk $GCC_KTSAN
@@ -33,6 +35,16 @@ sudo apt-get install flex bison libc6-dev libc6-dev-i386 libgmp3-dev libmpfr-dev
 make -j64
 make install
 ```
+
+## Kernel
+
+There are two ways to try out ktsan: use QEMU or use VirtualBox and Vagrant.
+
+### QEMU
+
+TODO
+
+### VirtualBox and Vagrant
 
 Build kernel deb packages with ktsan enabled:
 ```
