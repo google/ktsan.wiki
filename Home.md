@@ -6,9 +6,9 @@ ThreadSanitizer for Linux kernel
 A dynamic data race error detector for Linux kernel.
 Currently in development.
 
-More extensive documentation is available [here](https://github.com/google/ktsan/blob/tsan-doc/Documentation/ktsan.txt).
+More extensive documentation is available [here](https://github.com/google/ktsan/blob/tsan/Documentation/ktsan.txt).
 
-Some reports produced by the tool are available [here](https://github.com/google/ktsan/wiki/Reports).
+Some reports produced by the tool can be found [here](https://github.com/google/ktsan/wiki/Reports).
 There might be false positive reports.
 
 To symbolize the reports you may use our [symbolizer script](https://code.google.com/p/address-sanitizer/source/browse/trunk/tools/kasan_symbolize.py).
