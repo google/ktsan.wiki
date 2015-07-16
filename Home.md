@@ -42,9 +42,47 @@ There are two ways to try out ktsan: use QEMU or use VirtualBox and Vagrant.
 
 ### QEMU
 
-TODO
+Install QEMU:
+```
+sudo apt-get install kvm qemu-kvm
+```
+
+Create a minimal Debian-wheezy distributive image as [shown here](https://code.google.com/p/address-sanitizer/source/browse/trunk/kernel_buildbot/create_os_image.sh).
+
+Build kernel with ktsan:
+```
+git clone https://github.com/google/ktsan.git
+cd ktsan/
+make defconfig
+make kvmconfig
+# Edit .config and set CONFIG_KTSAN=y
+make oldconfig
+make CC='$GCC_KTSAN/install/bin/gcc' -j64 deb-pkg LOCALVERSION=-tsan
+```
+
+To run the kernel you need to make a copy of the image file you created (the image file will be modified when QEMU is ran, so the easiest way to restore to the initial state is to keep the original image):
+```
+cp wheezy.img wheezy-dirty.img
+qemu-system-x86_64 \
+  -hda wheezy-dirty.img \
+  -m 20G -smp 4 \
+  -net user,hostfwd=tcp::10022-:22 -net nic \
+  -nographic \
+  -kernel arch/x86/boot/bzImage -append "console=ttyS0 root=/dev/sda debug earlyprintk=serial slub_debug=QUZ"\
+  -virtfs local,id=r,path=mod_install,security_model=none,writeout=immediate,mount_tag=mount_host \
+  -enable-kvm \
+  -pidfile vm_pid \
+  > vm_log &
+```
+
+To stop QEMU:
+```
+kill $(cat vm_pid)
+```
 
 ### VirtualBox and Vagrant
+
+Warning: these instructions might be outdated.
 
 Build kernel deb packages with ktsan enabled:
 ```
