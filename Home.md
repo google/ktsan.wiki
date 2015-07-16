@@ -17,7 +17,7 @@ The example of usage can be found on [kasan homepage](https://github.com/google/
 
 # Building And Running
 
-## Building GCC
+## GCC
 
 Since ktsan uses compiler instrumentation, a custom GCC is required.
 You can get the gcc patch [here](https://github.com/xairy/kernel-sanitizers/blob/master/ktsan.gcc.patch).
