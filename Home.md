@@ -15,19 +15,6 @@ To symbolize the reports you may use our [symbolizer script](https://code.google
 The example of usage can be found on [kasan homepage](https://github.com/google/kasan/wiki).
 
 
-# Details
-
-Some implementation ideas:
-  * Make some internal structures per CPU instead of per thread (VC cache, what else?). VCs themselves stay per thread.
-  * Monitor some kernel thread scheduler events (thread execution started/stopped on CPU).
-  * Disable interrupts during TSan events (kernel scheduler events, synchronization events) (CLI, STI).
-  * Use 4 bytes per slot: 1 for thread id, 2 for clock, 1 for everything else (flags, ...).
-  * Different threads might have the same thread id (only 256 different values available).
-  * When clock overflows it is possible to change thread id and connect "old" and "new" threads with a happens-before relation.
-  * Find races in both kmalloc and vmalloc ranges.
-  * Use two-level shadow memory mapping scheme for now.
-  * Do a flush when we run out of clocks. The flush might work as follows. There is a global epoch variable which is increased during each flush. Each thread have a local epoch variable. When a thread is starting it will flush itself if the thread local epoch is less than the global one.
-
 # Building
 
 Since ktsan uses compiler instrumentation, a custom GCC is required.
@@ -74,6 +61,20 @@ scp -F ./ssh_config linux-* default:/home/vagrant/
 vagrant ssh -c "sudo dpkg -i linux-headers-3.16.0-tsan_3.16.0-tsan-2_amd64.deb && sudo dpkg -i linux-libc-dev_3.16.0-tsan-2_amd64.deb && sudo dpkg -i linux-image-3.16.0-tsan_3.16.0-tsan-2_amd64.deb"
 vagrant reload
 ```
+
+
+# Details
+
+Some implementation ideas:
+  * Make some internal structures per CPU instead of per thread (VC cache, what else?). VCs themselves stay per thread.
+  * Monitor some kernel thread scheduler events (thread execution started/stopped on CPU).
+  * Disable interrupts during TSan events (kernel scheduler events, synchronization events) (CLI, STI).
+  * Use 4 bytes per slot: 1 for thread id, 2 for clock, 1 for everything else (flags, ...).
+  * Different threads might have the same thread id (only 256 different values available).
+  * When clock overflows it is possible to change thread id and connect "old" and "new" threads with a happens-before relation.
+  * Find races in both kmalloc and vmalloc ranges.
+  * Use two-level shadow memory mapping scheme for now.
+  * Do a flush when we run out of clocks. The flush might work as follows. There is a global epoch variable which is increased during each flush. Each thread have a local epoch variable. When a thread is starting it will flush itself if the thread local epoch is less than the global one.
 
 
 # TODO
