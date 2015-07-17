@@ -47,7 +47,7 @@ Install QEMU:
 sudo apt-get install kvm qemu-kvm
 ```
 
-Create a minimal Debian-wheezy distributive image as [shown here](https://code.google.com/p/address-sanitizer/source/browse/trunk/kernel_buildbot/create_os_image.sh).
+Create a minimal Debian-wheezy image as [shown here](https://code.google.com/p/address-sanitizer/source/browse/trunk/kernel_buildbot/create_os_image.sh).
 
 Build kernel with ktsan:
 ```
