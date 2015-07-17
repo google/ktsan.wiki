@@ -1,5 +1,5 @@
-ThreadSanitizer for Linux kernel
-================================
+KernelThreadSanitizer (KTSan)
+=============================
 
 # Overview
 
