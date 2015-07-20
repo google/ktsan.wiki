@@ -57,6 +57,7 @@ make defconfig
 make kvmconfig
 # Edit .config to set CONFIG_KTSAN=y
 # Edit .config to unset CONFIG_SLUB and set CONFIG_SLAB=y
+# Edit .config to set CONFIG_DEBUG_INFO=y
 make oldconfig
 make CC='$GCC_KTSAN/install/bin/gcc' -j64 deb-pkg LOCALVERSION=-tsan
 ```
