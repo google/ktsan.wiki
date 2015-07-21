@@ -11,7 +11,7 @@ More extensive documentation is available [here](https://github.com/google/ktsan
 Some reports produced by the tool can be found [here](https://github.com/google/ktsan/wiki/Reports).
 There might be false positive reports.
 
-To symbolize the reports you may use our [symbolizer script](https://code.google.com/p/address-sanitizer/source/browse/trunk/tools/kasan_symbolize.py).
+To symbolize the reports you may use our [symbolizer script](https://github.com/xairy/kernel-sanitizers/blob/master/kernel_symbolize.py).
 The example of usage can be found on [kasan homepage](https://github.com/google/kasan/wiki).
 
 
