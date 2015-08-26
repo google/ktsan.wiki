@@ -27,7 +27,7 @@ You can get the gcc patch [here](https://github.com/xairy/kernel-sanitizers/blob
 ```
 svn checkout svn://gcc.gnu.org/svn/gcc/trunk $GCC_KTSAN
 cd $GCC_KTSAN
-svn up -r 218317
+svn up -r 227162
 patch -p0 -i gcc_ktsan.patch 
 mkdir build
 mkdir install
