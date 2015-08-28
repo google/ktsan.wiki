@@ -44,6 +44,23 @@ There are two ways to try out ktsan: use QEMU or use VirtualBox and Vagrant.
 
 ### QEMU
 
+Build kernel with ktsan:
+``` bash
+git clone https://github.com/google/ktsan.git
+cd ktsan/
+make defconfig
+make kvmconfig
+# Edit .config to set CONFIG_KTSAN=y
+# Edit .config to unset CONFIG_SLUB and set CONFIG_SLAB=y
+# Edit .config to set CONFIG_DEBUG_INFO=y
+make oldconfig
+make CC='$GCC_KTSAN/install/bin/gcc' -j64 LOCALVERSION=-tsan
+
+mkdir -p mod_install && rm -rf mod_install/*
+INSTALL_MOD_PATH=mod_install make CC='$GCC_KTSAN/install/bin/gcc' -j64 modules_install LOCALVERSION=-tsan
+chmod -R a+rwx mod_install
+```
+
 Install QEMU:
 ``` bash
 sudo apt-get install kvm qemu-kvm
@@ -82,23 +99,6 @@ sudo mkdir -p /mnt/wheezy
 sudo mount -o loop wheezy.img /mnt/wheezy
 sudo cp -a wheezy/. /mnt/wheezy/.
 sudo umount /mnt/wheezy
-```
-
-Build kernel with ktsan:
-``` bash
-git clone https://github.com/google/ktsan.git
-cd ktsan/
-make defconfig
-make kvmconfig
-# Edit .config to set CONFIG_KTSAN=y
-# Edit .config to unset CONFIG_SLUB and set CONFIG_SLAB=y
-# Edit .config to set CONFIG_DEBUG_INFO=y
-make oldconfig
-make CC='$GCC_KTSAN/install/bin/gcc' -j64 LOCALVERSION=-tsan
-
-mkdir -p mod_install && rm -rf mod_install/*
-INSTALL_MOD_PATH=mod_install make CC='$GCC_KTSAN/install/bin/gcc' -j64 modules_install LOCALVERSION=-tsan
-chmod -R a+rwx mod_install
 ```
 
 To run the kernel you need to make a copy of the image file you created (the image file will be modified when QEMU is ran, so the easiest way to restore to the initial state is to keep the original image):
