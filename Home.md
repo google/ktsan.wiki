@@ -40,10 +40,6 @@ make install
 
 ## Kernel
 
-There are two ways to try out ktsan: use QEMU or use VirtualBox and Vagrant.
-
-### QEMU
-
 Build kernel with ktsan:
 ``` bash
 git clone https://github.com/google/ktsan.git
@@ -117,40 +113,7 @@ To stop QEMU:
 kill $(cat vm_pid)
 ```
 
-### VirtualBox and Vagrant
-
-Warning: these instructions might be outdated.
-
-Build kernel deb packages with ktsan enabled:
-``` bash
-git clone https://github.com/google/ktsan.git ktsan
-svn checkout http://address-sanitizer.googlecode.com/svn/trunk/vagrant_kasan vagrant
-cp vagrant/kernel_config ktsan/.config
-cd ktsan/
-make oldconfig  # select KTSAN option
-make CC='$GCC_KTSAN/install/bin/gcc' -j64 deb-pkg LOCALVERSION=-tsan
-```
-
-The deb packages will appear in the ktsan parent directory.
-
-To use the current non-stable development version, checkout tsan-dev branch instead.
-
-Install [VirtualBox](https://www.virtualbox.org/wiki/Downloads) and [Vagrant](https://www.vagrantup.com/downloads.html).
-It's better to download newer versions from their official sites other than use the ones from the apt repository.
-These instructions were written for VirtualBox 4.3.16 and Vagrant 1.6.5.
-
-Copy new kernel to vagrant:
-``` bash
-cd vagrant/
-vagrant up
-vagrant ssh-config > ssh_config
-scp -F ./ssh_config linux-* default:/home/vagrant/
-vagrant ssh -c "sudo dpkg -i linux-headers-3.16.0-tsan_3.16.0-tsan-2_amd64.deb && sudo dpkg -i linux-libc-dev_3.16.0-tsan-2_amd64.deb && sudo dpkg -i linux-image-3.16.0-tsan_3.16.0-tsan-2_amd64.deb"
-vagrant reload
-```
-
-
-# Details
+# Other
 
 Some implementation ideas:
   * Make some internal structures per CPU instead of per thread (VC cache, what else?). VCs themselves stay per thread.
@@ -162,27 +125,3 @@ Some implementation ideas:
   * Find races in both kmalloc and vmalloc ranges.
   * Use two-level shadow memory mapping scheme for now.
   * Do a flush when we run out of clocks. The flush might work as follows. There is a global epoch variable which is increased during each flush. Each thread have a local epoch variable. When a thread is starting it will flush itself if the thread local epoch is less than the global one.
-
-
-# TODO
-
-* Handle more synchronization primitives
-    * spinlock (done)
-    * rwlock (done)
-    * sema (via spinlocks)
-    * rwsem (done)
-    * completion (via spinlocks)
-    * mutex (done)
-    * ww_mutex?
-    * atomics (done)
-    * atomics + memory barriers
-    * atomic bitops (done)
-    * thread start/join (via spinlocks and completions)
-    * rcu, rcu_bh, rcu_sched (done)
-    * srcu
-    * bit_lock (via bitops)
-* Intercept memcpy and friends
-* Support non SMP build with ktsan
-* Fix false negatives in tests
-* Handle events from interrupts (started in tsan-dev branch)
-* Use READ_ONCE/ASSIGN_ONCE to fix races instead of atomics (https://lkml.org/lkml/2014/12/3/890)
