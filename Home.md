@@ -86,7 +86,7 @@ sudo chroot wheezy /bin/bash -c "mkdir -p ~; cd ~/ ; curl http://codemonkey.org.
 sudo chroot wheezy /bin/bash -c "cd ~/trinity-1.4 ; ./configure.sh ; make -j16 ; make install"
 
 # Build and install perf
-cp $KTSAN wheezy/tmp/
+cp -r $KTSAN wheezy/tmp/
 sudo chroot wheezy /bin/bash -c "apt-get install -y flex bison python-dev libelf-dev libunwind7-dev libaudit-dev libslang2-dev libperl-dev binutils-dev liblzma-dev libnuma-dev"
 sudo chroot wheezy /bin/bash -c "cd /tmp/ktsan/tools/perf/; make"
 sudo chroot wheezy /bin/bash -c "cp /tmp/ktsan/tools/perf/perf /usr/bin/"
