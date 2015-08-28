@@ -24,7 +24,7 @@ The example of usage can be found on [kasan homepage](https://github.com/google/
 Since ktsan uses compiler instrumentation, a custom GCC is required.
 You can get the gcc patch [here](https://github.com/xairy/kernel-sanitizers/blob/master/ktsan.gcc.patch).
 
-```
+``` bash
 svn checkout svn://gcc.gnu.org/svn/gcc/trunk $GCC_KTSAN
 cd $GCC_KTSAN
 svn up -r 227162
@@ -45,12 +45,12 @@ There are two ways to try out ktsan: use QEMU or use VirtualBox and Vagrant.
 ### QEMU
 
 Install QEMU:
-```
+``` bash
 sudo apt-get install kvm qemu-kvm
 ```
 
 Create a minimal Debian-wheezy image:
-```
+``` bash
 mkdir wheezy
 sudo debootstrap --include=openssh-server wheezy wheezy
 
@@ -78,7 +78,7 @@ sudo umount /mnt/wheezy
 ```
 
 Build kernel with ktsan:
-```
+``` bash
 git clone https://github.com/google/ktsan.git
 cd ktsan/
 make defconfig
@@ -95,7 +95,7 @@ chmod -R a+rwx mod_install
 ```
 
 To run the kernel you need to make a copy of the image file you created (the image file will be modified when QEMU is ran, so the easiest way to restore to the initial state is to keep the original image):
-```
+``` bash
 cp wheezy.img wheezy-dirty.img
 qemu-system-x86_64 \
   -hda wheezy-dirty.img \
@@ -110,7 +110,7 @@ qemu-system-x86_64 \
 ```
 
 To stop QEMU:
-```
+``` bash
 kill $(cat vm_pid)
 ```
 
@@ -119,7 +119,7 @@ kill $(cat vm_pid)
 Warning: these instructions might be outdated.
 
 Build kernel deb packages with ktsan enabled:
-```
+``` bash
 git clone https://github.com/google/ktsan.git ktsan
 svn checkout http://address-sanitizer.googlecode.com/svn/trunk/vagrant_kasan vagrant
 cp vagrant/kernel_config ktsan/.config
@@ -137,7 +137,7 @@ It's better to download newer versions from their official sites other than use 
 These instructions were written for VirtualBox 4.3.16 and Vagrant 1.6.5.
 
 Copy new kernel to vagrant:
-```
+``` bash
 cd vagrant/
 vagrant up
 vagrant ssh-config > ssh_config
