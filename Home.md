@@ -55,10 +55,6 @@ make kvmconfig
 # Edit .config to set CONFIG_DEBUG_INFO=y
 make oldconfig
 make CC='$GCC_KTSAN/install/bin/gcc' -j64 LOCALVERSION=-tsan
-
-mkdir -p mod_install && rm -rf mod_install/*
-INSTALL_MOD_PATH=mod_install make CC='$GCC_KTSAN/install/bin/gcc' -j64 modules_install LOCALVERSION=-tsan
-chmod -R a+rwx mod_install
 ```
 
 Install QEMU:
