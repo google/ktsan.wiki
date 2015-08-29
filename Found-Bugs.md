@@ -4,3 +4,4 @@ Description  | Kernel | Status
 [data-race in SyS_swapon](http://www.spinics.net/lists/linux-mm/msg92677.html) | 4.2.0-rc2 | Confirmed
 [data-race in uart_ioctl](https://lkml.org/lkml/2015/8/25/358) | 4.2.0-rc2 | Confirmed, WONTFIX
 [generic_fillattr/generic_update_time/shmem_mknod](https://lkml.org/lkml/2015/8/28/400) | 4.2.0-rc2 | no response
+[release_tty/flush_to_ldisc](https://lkml.org/lkml/2015/8/28/386) | 4.2.0-rc2 | Confirmed
