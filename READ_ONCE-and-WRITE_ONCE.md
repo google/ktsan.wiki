@@ -3,14 +3,14 @@
 There are several reasons to use at least ```READ_ONCE``` and ```WRITE_ONCE``` for _all_ shared memory accesses:
 
 * [It makes code easier to understand](#it-makes-code-easier-to-understand)
-* [It allows automatic data race detection](#it-allows-automatic-data-race-detection)
 * [It is required by relevant standards](#it-is-required-by-relevant-standards)
+* [It enables automatic data race detection](#it-enables-automatic-data-race-detection)
 
-There are no reasons to not use them (see [Performance considerations](#performance-considerations)).
+And there are no reasons to not use them (see [Performance considerations](#performance-considerations) if you are worried about performance).
 
 ## It makes code easier to understand
 
-Accesses to shared memory is an important thing and it should be clearly visible in source code. Whether the accessed memory location can be concurrently read/written significantly affects the way you reason about the code. For example, consider the following code:
+Accesses to shared memory are an important thing and they should be clearly visible in the source code. Whether the accessed memory location can be concurrently read/written significantly affects the way you reason about the code. For example, consider the following code:
 
 ```c
     tty = port->itty;
@@ -26,7 +26,7 @@ It looks like nothing special and does not suggest that this "simple" piece of c
         return;
 ```
 
-It would be clear that concurrent mutations of port->itty are possible, and thus greater attention is required (especially if you are tracking a bug). For example, what is the ownership story here? If ```port->itty``` can become ```NULL``` concurrently, can't it also be deleted?
+It would be clear that concurrent mutations of port->itty are possible, and thus greater attention is required (especially if you are tracking a bug somewhere around). For example, what is the ownership story here? If ```port->itty``` can become ```NULL``` concurrently, can't it also be deleted?
 
 Consider another piece of code which waits for a response from a device and then copies out reply:
 
@@ -35,7 +35,7 @@ Consider another piece of code which waits for a response from a device and then
 	...
 	wait_event_timeout(ps2dev->wait, !(ps2dev->flags & PS2_FLAG_CMD), timeout);
 	for (i = 0; i < receive; i++)
-		param[i] = ps2dev->cmdbuf[(receive - 1) - i];
+		resp[i] = ps2dev->cmdbuf[(receive - 1) - i];
 	if (ps2dev->cmdcnt)
 		goto out;
 	rc = 0;
@@ -43,11 +43,7 @@ out:
 	return rc;
 ```
 
-This code contains a subtle bug: if the reply arrives right after timeout, then we can copyout uninitialized garbage as response expecting that we will return an error from the function;  but at the point we check ```cmdcnt``` response has already arrived, so we return success and garbage as response. If the code would use READ_ONCE to read ```ps2dev->flags``` and ```ps2dev->cmdcnt```, then it would be more visible that we are doing a sequence of loads of potentially mutating state, and hopefully draw attention to the possibility of the bad scenario described above.
-
-## It allows automatic data race detection
-
-If intentional accesses to shared memory are not marked in some way, then it is also impossible to automatically detect _non-intentional_ accesses to shared memory (that is, forgotten locks, accesses from wrong threads, inconsistent reads of uint64, etc). There are tools that try to find these unpleasant classes of bugs ([KTSAN](https://github.com/google/ktsan), [KernelStrider](http://lwn.net/Articles/588630/)), but they cannot accomplish this task while kernel source code is sprinkled with intentional racy accesses that are indistinguishable from bugs.
+This code contains a subtle bug: if the reply arrives right after timeout, then we can copy out uninitialized garbage as response expecting that we will return an error from the function;  but at the point we check ```cmdcnt``` response has already arrived, so we return success and garbage as response. If the code would use ```READ_ONCE``` to read ```ps2dev->flags``` and ```ps2dev->cmdcnt```, then it would be more visible that we are doing a sequence of loads of potentially mutating state, and hopefully draw attention to the possibility of the bad scenario described above.
 
 ## It is required by relevant standards
 
@@ -60,7 +56,7 @@ Similarly, C standard says:
 > 5.1.2.4/25
 > The execution of a program contains a data race if it contains two conflicting actions in
 > different threads, at least one of which is not atomic, and neither happens before the
-> other. Any such data race results in undefined behavior.
+> other. Any such data race results in **undefined behavior**.
 
 As the consequence C compilers stopped guarantying that "word accesses are atomic". There is a number of ways how compilers can miscompile _non-race-free_ programs, see e.g. (How to miscompile programs with “benign” data races)(https://www.usenix.org/legacy/event/hotpar11/tech/final_files/Boehm.pdf). Let's consider one example. Below you can see result of compilation of an OpenSSL function by release version of gcc:
 
@@ -77,6 +73,10 @@ As the consequence C compilers stopped guarantying that "word accesses are atomi
 ```
 
 This code dereferences one of the input arguments and then immediately stores the value back. This generated code cannot break any _race-free_ program because there must be no concurrent stores to the variable. Now consider what happens if compiler generates such code for ```BUG_ON(obj->refcount > 0)```. The code will load value of refcount into a register and store it back, this can lead to a missed increment in another thread, which, in turn, will lead to usage of the object after free.
+
+## It enables automatic data race detection
+
+If intentional accesses to shared memory are not marked in some way, then it is also impossible to automatically detect _non-intentional_ accesses to shared memory (that is, forgotten locks, accesses from wrong threads, inconsistent reads of uint64, etc). There are tools that try to find these unpleasant classes of bugs ([KTSAN](https://github.com/google/ktsan), [KernelStrider](http://lwn.net/Articles/588630/)), but they cannot accomplish this task while kernel source code is sprinkled with intentional racy accesses that are indistinguishable from bugs.
 
 ## Performance considerations
 
