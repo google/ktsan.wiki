@@ -2,11 +2,11 @@
 
 There are several reasons to use at least ```READ_ONCE``` and ```WRITE_ONCE``` for _all_ shared memory accesses:
 
-* [It makes code easier to understand](#It-makes-code-easier-to-understand)
-* [It allows automatic data race detection](#It-allows-automatic-data-race-detection)
-* [It is required by relevant standards](#It-is-required-by-relevant-standards)
+* [It makes code easier to understand](#it-makes-code-easier-to-understand)
+* [It allows automatic data race detection](#it-allows-automatic-data-race-detection)
+* [It is required by relevant standards](#it-is-required-by-relevant-standards)
 
-There are no reasons to not use them (see [Performance considerations](#Performance-considerations)).
+There are no reasons to not use them (see [Performance considerations](#performance-considerations)).
 
 ## It makes code easier to understand
 
