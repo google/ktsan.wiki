@@ -58,7 +58,7 @@ Similarly, C standard says:
 > different threads, at least one of which is not atomic, and neither happens before the
 > other. Any such data race results in **undefined behavior**.
 
-As the consequence C compilers stopped guarantying that "word accesses are atomic". There is a number of ways how compilers can miscompile _non-race-free_ programs, see e.g. (How to miscompile programs with “benign” data races)(https://www.usenix.org/legacy/event/hotpar11/tech/final_files/Boehm.pdf). Let's consider one example. Below you can see result of compilation of an OpenSSL function by release version of gcc:
+As the consequence C compilers stopped guarantying that "word accesses are atomic". There is a number of ways how compilers can miscompile _non-race-free_ programs, see for example [How to miscompile programs with “benign” data races](https://www.usenix.org/legacy/event/hotpar11/tech/final_files/Boehm.pdf). Let's consider one example. Below you can see result of compilation of an OpenSSL function by a release version of gcc:
 
 ```
 // static void widefelem_diff(widefelem out, const widefelem in)
@@ -72,7 +72,7 @@ As the consequence C compilers stopped guarantying that "word accesses are atomi
   ...
 ```
 
-This code dereferences one of the input arguments and then immediately stores the value back. This generated code cannot break any _race-free_ program because there must be no concurrent stores to the variable. Now consider what happens if compiler generates such code for ```BUG_ON(obj->refcount > 0)```. The code will load value of refcount into a register and store it back, this can lead to a missed increment in another thread, which, in turn, will lead to usage of the object after free.
+This code dereferences one of the input arguments and then immediately stores the value back. Such generated code cannot break any _race-free_ program because there must be no concurrent stores to the variable. Now consider what happens if compiler generates such code for ```BUG_ON(obj->refcount > 0)```. The code will load value of refcount into a register and store it back, this can lead to a missed increment in another thread, which, in turn, will lead to usage of the object after free.
 
 ## It enables automatic data race detection
 
