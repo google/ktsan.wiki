@@ -51,7 +51,7 @@ This code contains a subtle bug: if the reply arrives right after timeout, then 
 
 > Loads from and stores to normal variables should be protected with the ACCESS_ONCE() macro.
 
-Similarly, C standard says:
+C standard is even more uncompromising:
 
 > 5.1.2.4/25
 > The execution of a program contains a data race if it contains two conflicting actions in
