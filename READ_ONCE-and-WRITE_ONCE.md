@@ -43,7 +43,7 @@ out:
 	return rc;
 ```
 
-This contains a subtle bug: if the reply arrives right after timeout, then we can copyout uninitialized garbage as response expecting that we will return an error from the function;  but at the point we check ```cmdcnt``` response has already arrived, so we return success and garbage as response.
+This code contains a subtle bug: if the reply arrives right after timeout, then we can copyout uninitialized garbage as response expecting that we will return an error from the function;  but at the point we check ```cmdcnt``` response has already arrived, so we return success and garbage as response. If the code would use READ_ONCE to read ```ps2dev->flags``` and ```ps2dev->cmdcnt```, then it would be more visible that we are doing a sequence of loads of potentially mutating state, and hopefully draw attention to the possibility of the bad scenario described above.
 
 ## It allows automatic data race detection
 
@@ -62,9 +62,22 @@ Similarly, C standard says:
 > different threads, at least one of which is not atomic, and neither happens before the
 > other. Any such data race results in undefined behavior.
 
-As the consequence C compilers stopped guarantying that "word accesses are atomic".
+As the consequence C compilers stopped guarantying that "word accesses are atomic". There is a number of ways how compilers can miscompile _non-race-free_ programs, see e.g. (How to miscompile programs with “benign” data races)(https://www.usenix.org/legacy/event/hotpar11/tech/final_files/Boehm.pdf). Let's consider one example. Below you can see result of compilation of an OpenSSL function by release version of gcc:
 
+```
+// static void widefelem_diff(widefelem out, const widefelem in)
+0000000000fa0390 <widefelem_diff>:
+  fa0390: mov    %rdi,-0x8(%rsp)
+  fa0395: mov    %rsi,-0x10(%rsp)
+  fa039a: mov    -0x8(%rsp),%rsi
+  fa039f: mov    (%rsi),%rdi    # Load from memory into the register.
+  fa03a2: mov    0x8(%rsi),%rax
+  fa03a6: mov    %rdi,(%rsi)    # Store the same value back into memory.
+  ...
+```
+
+This code dereferences one of the input arguments and then immediately stores the value back. This generated code cannot break any _race-free_ program because there must be no concurrent stores to the variable. Now consider what happens if compiler generates such code for ```BUG_ON(obj->refcount > 0)```. The code will load value of refcount into a register and store it back, this can lead to a missed increment in another thread, which, in turn, will lead to usage of the object after free.
 
 ## Performance considerations
 
-TODO
+Given a sufficiently expressive atomic API and a good implementation, you pay only for what you really need (if you pay just a bit less, generated code becomes incorrect). So performance is not an argrument here. Note that if these assumptions do not hold then it is an issue in itself; it is orthogonal to this topic and should be fixed separately.
