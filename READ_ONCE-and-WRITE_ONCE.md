@@ -70,21 +70,45 @@ C standard is even more uncompromising:
 > different threads, at least one of which is not atomic, and neither happens before the
 > other. Any such data race results in **undefined behavior**.
 
-As the consequence C compilers stopped guarantying that "word accesses are atomic". There is a number of ways how compilers can miscompile _non-race-free_ programs, see, for example, [ACCESS_ONCE()](http://lwn.net/Articles/508991/) and [How to miscompile programs with “benign” data races](https://www.usenix.org/legacy/event/hotpar11/tech/final_files/Boehm.pdf). Let's consider one example. Below you can see result of compilation of an OpenSSL function by a release version of gcc:
+As the consequence C compilers stopped guarantying that "word accesses are atomic". There is a number of ways how compilers can miscompile _non-race-free_ programs, see, for example, [ACCESS_ONCE() article](http://lwn.net/Articles/508991/) and [How to miscompile programs with “benign” data races](https://www.usenix.org/legacy/event/hotpar11/tech/final_files/Boehm.pdf). Some particularly nasty compiler transformations include:
 
-```
-// static void widefelem_diff(widefelem out, const widefelem in)
-0000000000fa0390 <widefelem_diff>:
-  fa0390: mov    %rdi,-0x8(%rsp)
-  fa0395: mov    %rsi,-0x10(%rsp)
-  fa039a: mov    -0x8(%rsp),%rsi
-  fa039f: mov    (%rsi),%rdi    # Load from memory into the register.
-  fa03a2: mov    0x8(%rsi),%rax
-  fa03a6: mov    %rdi,(%rsi)    # Store the same value back into memory.
-  ...
-```
+* If code makes a plain write to a variable, then compiler can conclude that there are no concurrent accesses to the variable and use it as scratch storage prior to the write to reduce stack usage. This will make concurrent reads observe garbage values.
+* If code writes to a bit-field, then compiler can introduce writes to adjacent bit-fields that are not present in the code. For example, the following transformation can reduce code size or improve performance if case 1 is more likely to happen:
 
-This code dereferences one of the input arguments and then immediately stores the value back. Such generated code cannot break any _race-free_ program because there must be no concurrent stores to the variable. Now consider what happens if compiler generates such code for ```BUG_ON(obj->refcount > 0)```. The code will load value of refcount into a register and store it back, this can lead to a missed increment in another thread, which, in turn, will lead to usage of the object after free.
+```c
+x.bits1 = 1;
+switch(i) {
+case 1:
+	x.bits2 = 1;
+	...;
+	break;
+case 2:
+	x.bits2 = 1;
+	...;
+	break;
+case 3:
+	...;
+	break;
+}
+```
+transformed to:
+```c
+x.bits1 = 1;
+tmp = x.bits2;
+x.bits2 = 1;
+switch(i) {
+case 1:
+	...;
+	break;
+case 2:
+	...;
+	break;
+case 3:
+	x.bits2 = tmp;
+	...;
+	break;
+}
+```
 
 ## It enables automatic data race detection
 
