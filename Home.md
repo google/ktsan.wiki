@@ -25,6 +25,7 @@ Since ktsan uses compiler instrumentation, a custom GCC is required.
 You can get the gcc patch [here](https://github.com/xairy/kernel-sanitizers/blob/master/ktsan.gcc.patch).
 
 ``` bash
+# TODO: update to GCC 5.2
 svn checkout svn://gcc.gnu.org/svn/gcc/trunk $GCC_KTSAN
 cd $GCC_KTSAN
 svn up -r 227162
