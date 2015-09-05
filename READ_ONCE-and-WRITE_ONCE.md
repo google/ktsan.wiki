@@ -1,6 +1,6 @@
 # Why kernel code should use READ_ONCE and WRITE_ONCE for shared memory accesses
 
-There are several reasons to use at least ```READ_ONCE``` and ```WRITE_ONCE``` for _all_ shared memory accesses:
+There are several reasons to use at least ```READ_ONCE``` and ```WRITE_ONCE``` for _all_ concurrent non-read-only shared memory accesses:
 
 * [It makes code easier to understand](#it-makes-code-easier-to-understand)
 * [It is required by relevant standards](#it-is-required-by-relevant-standards)
@@ -73,7 +73,7 @@ C standard is even more uncompromising:
 As the consequence C compilers stopped guarantying that "word accesses are atomic". There is a number of ways how compilers can miscompile _non-race-free_ programs, see, for example, [ACCESS_ONCE() article](http://lwn.net/Articles/508991/) and [How to miscompile programs with “benign” data races](https://www.usenix.org/legacy/event/hotpar11/tech/final_files/Boehm.pdf). Some particularly nasty compiler transformations include:
 
 * If code makes a plain write to a variable, then compiler can conclude that there are no concurrent accesses to the variable and use it as scratch storage prior to the write to reduce stack usage. This will make concurrent reads observe garbage values.
-* If code writes to a bit-field, then compiler can introduce writes to adjacent bit-fields that are not present in the code. For example, the following transformation can reduce code size or improve performance if case 1 is more likely to happen:
+* If x is a shared location, ```x = NULL; ...; x = NULL;``` can often be correctly "optimized" by removing one of those assignments if you omit the ```WRITE_ONCE()```. Note that this is true even if there is a single critical section between the two. And this optimization can cross function boundaries.  * If code writes to a bit-field, then compiler can introduce writes to adjacent bit-fields that are not present in the code. For example, the following transformation can reduce code size or improve performance if case 1 is more likely to happen:
 
 ```c
 x.bits1 = 1;
@@ -109,6 +109,8 @@ case 3:
 	break;
 }
 ```
+
+Even if you believe that none of nasty "optimizations" can happen for your code, it seems entirely unreasonable to require that every reader of the code to convince himself of that.
 
 ## It enables automatic data race detection
 
