@@ -7,3 +7,5 @@ Description  | Kernel | Status
 [release_tty/flush_to_ldisc](https://lkml.org/lkml/2015/8/28/386) | 4.2.0-rc2 | Confirmed
 [__inode_add_bytes/ext4_mark_iloc_dirty](https://lkml.org/lkml/2015/8/31/405) | 4.2 | No response
 [data-race in ext4_writepages](http://www.spinics.net/lists/kernel/msg2068255.html) | 4.2 | No response
+[data-race in mlock/rmap](http://www.spinics.net/lists/kernel/msg2070002.html) | 4.2 | Confirmed
+
