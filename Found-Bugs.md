@@ -11,4 +11,4 @@ Description  | Kernel | Status
 [data-race in tty_buffer_flush](http://www.spinics.net/lists/kernel/msg2070036.html) | 4.2 | No response
 [data-race in __tty_buffer_request_room](http://www.spinics.net/lists/kernel/msg2070018.html) | 4.2 | No response
 [input: fix data race __ps2_command](https://lkml.org/lkml/2015/9/7/283) | 4.2 | No response
-e1000: fix data race between tx_ring->next_to_clean | 4.2 | No response
+[e1000: fix data race between tx_ring->next_to_clean](https://groups.google.com/forum/#!topic/ktsan/x2cxkPKoqZo) | 4.2 | No response
