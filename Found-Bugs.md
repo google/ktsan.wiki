@@ -10,3 +10,4 @@ Description  | Kernel | Status
 [data-race in mlock/rmap](http://www.spinics.net/lists/kernel/msg2070002.html) | 4.2 | Confirmed
 [data-race in tty_buffer_flush](http://www.spinics.net/lists/kernel/msg2070036.html) | 4.2 | No response
 [data-race in __tty_buffer_request_room](http://www.spinics.net/lists/kernel/msg2070018.html) | 4.2 | No response
+input: fix data race __ps2_command | 4.2 | No response
