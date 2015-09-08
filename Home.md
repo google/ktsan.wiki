@@ -110,6 +110,8 @@ qemu-system-x86_64 \
   -enable-kvm \
   -pidfile vm_pid \
   > vm_log &
+
+# Note: on CentOS: -net nic,vlan=0,model=e1000
 ```
 
 To stop QEMU:
