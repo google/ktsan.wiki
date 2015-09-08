@@ -74,7 +74,7 @@ ssh-keygen -f ssh/id_rsa -t rsa -N ''
 cat ssh/id_rsa.pub | sudo tee wheezy/root/.ssh/authorized_keys
 
 # Download and install trinity
-sudo chroot wheezy /bin/bash -c "apt-get update; ( yes | apt-get install curl tar gcc make sysbench time )"
+sudo chroot wheezy /bin/bash -c "apt-get update; apt-get -y install curl tar gcc make sysbench time"
 sudo chroot wheezy /bin/bash -c "mkdir -p ~; cd ~/ ; curl https://github.com/kernelslacker/trinity/archive/v1.5.tar.gz -o trinity-1.5.tar.xz ; tar -xf trinity-1.5.tar.xz"
 sudo chroot wheezy /bin/bash -c "cd ~/trinity-1.5 ; ./configure.sh ; make -j16 ; make install"
 
