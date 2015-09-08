@@ -13,7 +13,7 @@ The list of found bugs is available [here](https://github.com/google/ktsan/wiki/
 Other random reports produced by the tool can be found [here](https://github.com/google/ktsan/wiki/Reports).
 Some of them might be false positive.
 
-To symbolize the reports you can use our [symbolizer script](https://github.com/xairy/kernel-sanitizers/blob/master/kernel_symbolize.py).
+To symbolize the reports you can use our [symbolizer script](https://github.com/google/sanitizers/blob/master/address-sanitizer/tools/kasan_symbolize.py).
 The example of usage can be found on [kasan homepage](https://github.com/google/kasan/wiki).
 
 
