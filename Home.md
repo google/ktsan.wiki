@@ -94,9 +94,13 @@ sudo cp -a wheezy/. /mnt/wheezy/.
 sudo umount /mnt/wheezy
 ```
 
-To run the kernel you need to make a copy of the image file you created (the image file will be modified when QEMU is ran, so the easiest way to restore to the initial state is to keep the original image):
+Make a copy of the original image (the image file will be modified by QEMU):
 ``` bash
 cp wheezy.img wheezy-dirty.img
+```
+
+Run QEMU:
+``` bash
 qemu-system-x86_64 \
   -hda wheezy-dirty.img \
   -m 20G -smp 4 \
