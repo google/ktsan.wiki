@@ -14,3 +14,4 @@ Description  | Kernel | Status
 [e1000: fix data race between tx_ring->next_to_clean](https://groups.google.com/forum/#!topic/ktsan/x2cxkPKoqZo) | 4.2 | Fixed
 [data-race in llist_del_first](https://groups.google.com/d/msg/ktsan/_-4Vce9D1Wg/3aiMeSaFAAAJ) | 4.2 | Fixed
 [data-race in put_pid](https://groups.google.com/forum/#!topic/ktsan/tXIh3nO8aP0) | 4.2 |
+[data-race on sk_buff after re-cloning](https://groups.google.com/forum/#!topic/ktsan/YoU0yX2wQJU) | 4.2 |
