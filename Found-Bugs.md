@@ -13,3 +13,4 @@ Description  | Kernel | Status
 [input: fix data race __ps2_command](https://lkml.org/lkml/2015/9/7/283) | 4.2 |
 [e1000: fix data race between tx_ring->next_to_clean](https://groups.google.com/forum/#!topic/ktsan/x2cxkPKoqZo) | 4.2 | Fixed
 [data-race in llist_del_first](https://groups.google.com/d/msg/ktsan/_-4Vce9D1Wg/3aiMeSaFAAAJ) | 4.2 | Fixed
+[data-race in put_pid](https://groups.google.com/forum/#!topic/ktsan/tXIh3nO8aP0) | 4.2 |
