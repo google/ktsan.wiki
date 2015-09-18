@@ -15,3 +15,4 @@ Description  | Kernel | Status
 [data-race in llist_del_first](https://groups.google.com/d/msg/ktsan/_-4Vce9D1Wg/3aiMeSaFAAAJ) | 4.2 | Fixed
 [data-race in put_pid](https://groups.google.com/forum/#!topic/ktsan/tXIh3nO8aP0) | 4.2 |
 [data-race on sk_buff after re-cloning](https://groups.google.com/forum/#!topic/ktsan/YoU0yX2wQJU) | 4.2 |
+[data-race in ext4_da_invalidatepage](https://groups.google.com/forum/#!topic/ktsan/m1lJug5oAIg) | 4.2 |
