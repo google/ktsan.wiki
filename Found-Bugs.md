@@ -16,3 +16,4 @@ Description  | Kernel | Status
 [data-race in put_pid](https://groups.google.com/forum/#!topic/ktsan/tXIh3nO8aP0) | 4.2 |
 [data-race on sk_buff after re-cloning](https://groups.google.com/forum/#!topic/ktsan/YoU0yX2wQJU) | 4.2 |
 [data-race in ext4_da_invalidatepage](https://groups.google.com/forum/#!topic/ktsan/m1lJug5oAIg) | 4.2 |
+[data-race in timer_stats_account_timer](https://groups.google.com/forum/#!topic/ktsan/vzvHLp3rU0A) | 4.2 |
