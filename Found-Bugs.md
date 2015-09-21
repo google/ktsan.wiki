@@ -21,3 +21,4 @@ Description  | Kernel | Status
 [data-race in rhashtable_rehash_one](https://groups.google.com/forum/#!topic/ktsan/8RfL0z-qXm4)| 4.2 |
 [data-race between __scsi_init_queue/ata_sg_setup](https://groups.google.com/forum/#!topic/ktsan/B-DpQCmwcCA) | 4.2 |
 [data-race in jbd2_journal_set_features](https://groups.google.com/forum/#!topic/ktsan/Z3kKosmh9rQ) | 4.2 |
+[data-race on mnt.mnt_flags](https://groups.google.com/forum/#!topic/ktsan/qrOegr4iT1I) | 4.2 |
