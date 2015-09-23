@@ -18,7 +18,7 @@ Description  | Kernel | Status
 [data-race in ext4_da_invalidatepage](https://groups.google.com/forum/#!topic/ktsan/m1lJug5oAIg) | 4.2 |
 [data-race in timer_stats_account_timer](https://groups.google.com/forum/#!topic/ktsan/vzvHLp3rU0A) | 4.2 |
 [data-race on inode->i_flctx](https://groups.google.com/forum/#!topic/ktsan/6sIFuuwhkIk) | 4.2 | Fixed
-[data-race in rhashtable_rehash_one](https://groups.google.com/forum/#!topic/ktsan/8RfL0z-qXm4)| 4.2 |
+[data-race in rhashtable_rehash_one](https://groups.google.com/forum/#!topic/ktsan/8RfL0z-qXm4)| 4.2 | Fixed
 [data-race between __scsi_init_queue/ata_sg_setup](https://groups.google.com/forum/#!topic/ktsan/B-DpQCmwcCA) | 4.2 |
 [data-race in jbd2_journal_set_features](https://groups.google.com/forum/#!topic/ktsan/Z3kKosmh9rQ) | 4.2 |
 [data-race on mnt.mnt_flags](https://groups.google.com/forum/#!topic/ktsan/qrOegr4iT1I) | 4.2 |
