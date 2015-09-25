@@ -5,7 +5,7 @@ Description  | Kernel | Status
 [data-race in uart_ioctl](https://lkml.org/lkml/2015/8/25/358) | 4.2.0-rc2 | Confirmed, WONTFIX
 [generic_fillattr/generic_update_time/shmem_mknod](https://lkml.org/lkml/2015/8/28/400) | 4.2.0-rc2 |
 [release_tty/flush_to_ldisc](https://lkml.org/lkml/2015/8/28/386) | 4.2.0-rc2 | Confirmed
-[__inode_add_bytes/ext4_mark_iloc_dirty](https://lkml.org/lkml/2015/8/31/405) | 4.2 |
+[__inode_add_bytes/ext4_mark_iloc_dirty](https://lkml.org/lkml/2015/8/31/405) | 4.2 | Confirmed
 [data-race in ext4_writepages](http://www.spinics.net/lists/kernel/msg2068255.html) | 4.2 |
 [data-race in mlock/rmap](http://www.spinics.net/lists/kernel/msg2070002.html) | 4.2 | Confirmed
 [data-race in tty_buffer_flush](http://www.spinics.net/lists/kernel/msg2070036.html) | 4.2 |
@@ -15,7 +15,6 @@ Description  | Kernel | Status
 [data-race in llist_del_first](https://groups.google.com/d/msg/ktsan/_-4Vce9D1Wg/3aiMeSaFAAAJ) | 4.2 | Fixed
 [data-race in put_pid](https://groups.google.com/forum/#!topic/ktsan/tXIh3nO8aP0) | 4.2 |
 [data-race on sk_buff after re-cloning](https://groups.google.com/forum/#!topic/ktsan/YoU0yX2wQJU) | 4.2 |
-[data-race in ext4_da_invalidatepage](https://groups.google.com/forum/#!topic/ktsan/m1lJug5oAIg) | 4.2 |
 [data-race in timer_stats_account_timer](https://groups.google.com/forum/#!topic/ktsan/vzvHLp3rU0A) | 4.2 | Fixed
 [data-race on inode->i_flctx](https://groups.google.com/forum/#!topic/ktsan/6sIFuuwhkIk) | 4.2 | Fixed
 [data-race in rhashtable_rehash_one](https://groups.google.com/forum/#!topic/ktsan/8RfL0z-qXm4)| 4.2 | Fixed
