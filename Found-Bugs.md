@@ -1,5 +1,6 @@
 Description  | Kernel | Status
 ------------ | ------ | ----------- | ------
+[data-race in ipc_obtain_object_check](https://groups.google.com/forum/#!topic/ktsan/xJQC-7sJqbk) | 4.2 | Fixed
 [data-race in psmouse_interrupt](https://lkml.org/lkml/2015/7/22/293) | 4.2.0-rc2 | Confirmed, WONTFIX?
 [data-race in SyS_swapon](http://www.spinics.net/lists/linux-mm/msg92677.html) | 4.2.0-rc2 | Fixed
 [data-race in uart_ioctl](https://lkml.org/lkml/2015/8/25/358) | 4.2.0-rc2 | Confirmed, WONTFIX
