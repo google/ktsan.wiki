@@ -5,12 +5,12 @@ Description  | Kernel | Status
 [data-race in SyS_swapon](http://www.spinics.net/lists/linux-mm/msg92677.html) | 4.2.0-rc2 | Fixed
 [data-race in uart_ioctl](https://lkml.org/lkml/2015/8/25/358) | 4.2.0-rc2 | Confirmed, WONTFIX
 [generic_fillattr/generic_update_time/shmem_mknod](https://lkml.org/lkml/2015/8/28/400) | 4.2.0-rc2 |
-[release_tty/flush_to_ldisc](https://lkml.org/lkml/2015/8/28/386) | 4.2.0-rc2 | Confirmed
+[release_tty/flush_to_ldisc](https://lkml.org/lkml/2015/8/28/386) | 4.2.0-rc2 | Fixed
 [__inode_add_bytes/ext4_mark_iloc_dirty](https://lkml.org/lkml/2015/8/31/405) | 4.2 | Confirmed
 [data-race in ext4_writepages](http://www.spinics.net/lists/kernel/msg2068255.html) | 4.2 |
 [data-race in mlock/rmap](http://www.spinics.net/lists/kernel/msg2070002.html) | 4.2 | Confirmed
-[data-race in tty_buffer_flush](http://www.spinics.net/lists/kernel/msg2070036.html) | 4.2 |
-[data-race in __tty_buffer_request_room](http://www.spinics.net/lists/kernel/msg2070018.html) | 4.2 |
+[data-race in tty_buffer_flush](http://www.spinics.net/lists/kernel/msg2070036.html) | 4.2 | Fixed
+[data-race in __tty_buffer_request_room](http://www.spinics.net/lists/kernel/msg2070018.html) | 4.2 | Fixed
 [input: fix data race __ps2_command](https://lkml.org/lkml/2015/9/7/283) | 4.2 |
 [e1000: fix data race between tx_ring->next_to_clean](https://groups.google.com/forum/#!topic/ktsan/x2cxkPKoqZo) | 4.2 | Fixed
 [data-race in llist_del_first](https://groups.google.com/d/msg/ktsan/_-4Vce9D1Wg/3aiMeSaFAAAJ) | 4.2 | Fixed
