@@ -119,6 +119,11 @@ To stop QEMU:
 kill $(cat vm_pid)
 ```
 
+To run Trinity:
+``` bash
+ssh -i ssh/id_rsa -p 10022 -o "StrictHostKeyChecking no" root@localhost "trinity --dangerous -q -m -C 16"
+```
+
 # Other
 
 Some implementation ideas:
