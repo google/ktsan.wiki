@@ -1,6 +1,6 @@
 Description  | Kernel | Status
 ------------ | ------ | ----------- | ------
-[data-race in ipc_obtain_object_check](https://groups.google.com/forum/#!topic/ktsan/xJQC-7sJqbk) | 4.2 | Fixed
+[data-race in ipc_obtain_object_check](https://groups.google.com/forum/#!topic/ktsan/xJQC-7sJqbk) | 4.2 | [Fixed](https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commit/?id=b9a532277938798b53178d5a66af6e2915cb27cf), [CVE](https://security-tracker.debian.org/tracker/CVE-2015-7613)
 [data-race on mnt.mnt_flags](https://groups.google.com/forum/#!topic/ktsan/qrOegr4iT1I) | 4.2 |
 [data-race in jbd2_journal_set_features](https://groups.google.com/forum/#!topic/ktsan/Z3kKosmh9rQ) | 4.2 |
 [data-race between __scsi_init_queue/ata_sg_setup](https://groups.google.com/forum/#!topic/ktsan/B-DpQCmwcCA) | 4.2 |
