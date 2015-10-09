@@ -120,3 +120,7 @@ If intentional accesses to shared memory are not marked in some way, then it is 
 ## Performance considerations
 
 Given a sufficiently expressive atomic API and a good implementation, you pay only for what you really need (if you pay just a bit less, generated code becomes incorrect). So performance is not an argument here. Note that if these assumptions do not hold then it is an issue in itself; it is orthogonal to this topic and should be fixed separately.
+
+## Real-world examples
+
+https://lkml.org/lkml/2015/10/5/400
