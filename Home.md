@@ -126,7 +126,28 @@ ssh -i ssh/id_rsa -p 10022 -o "StrictHostKeyChecking no" root@localhost "trinity
 
 # Other
 
-Some implementation ideas:
+## Rebasing on a new kernel release
+
+Right now there are two branches with KTSAN-related changes: `tsan` and `tsan-fixes`.
+The `tsan-fixes` branch only contains fixes to the upstream kernel.
+The `tsan` branch contains both, KTSAN changes and fixes from `tsan-fixes`.
+
+When rebasing KTSAN on a new kernel release, do the following:
+
+1. Pull changes from upstream `master` to local `master`.
+2. Rebase `tsan-fixes` on top of master.
+3. Rebase `tsan` on top of `master` leaving out the commits that are in `tsan-fixes`.
+4. Merge `tsan-fixes` into `tsan`.
+5. Push `master`, `tsan` and `tsan-fixes` to origin.
+
+It's possible to automate step 3 using [this script](https://gist.github.com/xairy/5fb26f702804a84141c4):
+```
+# When on tsan branch:
+GIT_SEQUENCE_EDITOR=./magic.py git rebase -i master
+```
+
+## Some implementation ideas
+
   * Make some internal structures per CPU instead of per thread (VC cache, what else?). VCs themselves stay per thread.
   * Monitor some kernel thread scheduler events (thread execution started/stopped on CPU).
   * Disable interrupts during TSan events (kernel scheduler events, synchronization events) (CLI, STI).
