@@ -85,6 +85,9 @@ sudo chroot wheezy /bin/bash -c "cd /tmp/ktsan/tools/perf/; make"
 sudo chroot wheezy /bin/bash -c "cp /tmp/ktsan/tools/perf/perf /usr/bin/"
 rm -r wheezy/tmp/ktsan
 
+# Install other packages
+sudo chroot wheezy /bin/bash -c "apt-get install -y git vim"
+
 # Build a disk image 
 dd if=/dev/zero of=wheezy.img bs=1M seek=1024 count=1
 mkfs.ext4 -F wheezy.img
