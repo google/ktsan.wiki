@@ -24,7 +24,7 @@ The example of usage can be found on [kasan homepage](https://github.com/google/
 ## GCC
 
 Since ktsan uses compiler instrumentation, a custom GCC is required.
-You can get the gcc patch [here](https://raw.githubusercontent.com/xairy/kernel-misc/master/ktsan/ktsan.gcc.patch).
+You can get the gcc patch [here](https://gist.github.com/xairy/862ba3260348efe23a37decb93aa79e9).
 
 ``` bash
 # TODO: update to GCC 5.2
