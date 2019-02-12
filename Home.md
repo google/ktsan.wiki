@@ -24,26 +24,6 @@ All the documentation below is written with the old 4.2 version in mind.
 
 # Building And Running
 
-## GCC
-
-Since ktsan uses compiler instrumentation, a custom GCC is required.
-You can get the gcc patch [here](https://gist.github.com/xairy/862ba3260348efe23a37decb93aa79e9).
-
-``` bash
-# TODO: update to GCC 5.2
-svn checkout svn://gcc.gnu.org/svn/gcc/trunk $GCC_KTSAN
-cd $GCC_KTSAN
-svn up -r 227162
-patch -p0 -i gcc_ktsan.patch 
-mkdir build
-mkdir install
-cd build/
-sudo apt-get install flex bison libc6-dev libc6-dev-i386 linux-libc-dev linux-libc-dev:i386 libgmp3-dev libmpfr-dev libmpc-dev
-../configure --enable-languages=c,c++ --disable-bootstrap --enable-checking=no --with-gnu-as --with-gnu-ld --with-ld=/usr/bin/ld.bfd --prefix=$GCC_KTSAN/install/
-make -j64
-make install
-```
-
 ## Kernel
 
 Build kernel with ktsan:
@@ -54,7 +34,7 @@ make defconfig
 make kvmconfig
 scripts/config -e KTSAN -e SLAB -d SLUB -e DEBUG_INFO
 yes '' | make oldconfig
-make CC='$GCC_KTSAN/install/bin/gcc' -j64 LOCALVERSION=-tsan
+make -j64 LOCALVERSION=-tsan
 ```
 
 Install QEMU:
