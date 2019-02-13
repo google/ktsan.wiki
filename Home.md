@@ -44,66 +44,53 @@ sudo apt-get install kvm qemu-kvm
 
 Create a minimal Debian-wheezy image:
 ``` bash
-mkdir wheezy
-sudo debootstrap --include=openssh-server wheezy wheezy
-
 # Enable promptless ssh to the machine for root with RSA keys
-sudo sed -i '/^root/ { s/:x:/::/ }' wheezy/etc/passwd
-echo 'V0:23:respawn:/sbin/getty 115200 hvc0' | sudo tee -a wheezy/etc/inittab
-printf '\nauto eth0\niface eth0 inet dhcp\n' | sudo tee -a wheezy/etc/network/interfaces
-sudo mkdir wheezy/root/.ssh/
+mkdir debian-stable
+sudo debootstrap --include=openssh-server stable debian-stable
+sudo sed -i '/^root/ { s/:x:/::/ }' debian-stable/etc/passwd
+sudo mkdir debian-stable/root/.ssh/
 mkdir ssh
 ssh-keygen -f ssh/id_rsa -t rsa -N ''
-cat ssh/id_rsa.pub | sudo tee wheezy/root/.ssh/authorized_keys
+cat ssh/id_rsa.pub | sudo tee debian-stable/root/.ssh/authorized_keys
 
 # Download and install trinity
-sudo chroot wheezy /bin/bash -c "apt-get update; apt-get -y install curl tar gcc make sysbench time"
-sudo chroot wheezy /bin/bash -c "mkdir -p ~; cd ~/; wget https://github.com/kernelslacker/trinity/archive/v1.5.tar.gz -O trinity-1.5.tar.gz; tar -xf trinity-1.5.tar.gz"
-sudo chroot wheezy /bin/bash -c "cd ~/trinity-1.5 ; ./configure.sh ; make -j16 ; make install"
+sudo chroot debian-stable /bin/bash -c "apt-get update; apt-get -y install curl tar gcc make sysbench time"
+sudo chroot debian-stable /bin/bash -c "mkdir -p ~; cd ~/; wget https://github.com/kernelslacker/trinity/archive/v1.9.tar.gz -O trinity-1.9.tar.gz; tar -xf trinity-1.9.tar.gz"
+sudo chroot debian-stable /bin/bash -c "cd ~/trinity-1.9 ; ./configure ; make -j16 ; make install"
 
 # Build and install perf
-cp -r $KTSAN wheezy/tmp/
-sudo chroot wheezy /bin/bash -c "apt-get install -y flex bison python-dev libelf-dev libunwind7-dev libaudit-dev libslang2-dev libperl-dev binutils-dev liblzma-dev libnuma-dev"
-sudo chroot wheezy /bin/bash -c "cd /tmp/ktsan/tools/perf/; make"
-sudo chroot wheezy /bin/bash -c "cp /tmp/ktsan/tools/perf/perf /usr/bin/"
-rm -r wheezy/tmp/ktsan
+cp -r $KTSAN debian-stable/tmp/
+sudo chroot debian-stable /bin/bash -c "apt-get install -y flex bison python-dev libelf-dev libunwind7-dev libaudit-dev libslang2-dev libperl-dev binutils-dev liblzma-dev libnuma-dev"
+sudo chroot debian-stable /bin/bash -c "cd /tmp/ktsan/tools/perf/; make"
+sudo chroot debian-stable /bin/bash -c "cp /tmp/ktsan/tools/perf/perf /usr/bin/"
+rm -r debian-stable/tmp/ktsan
 
 # Install other packages you might need
-sudo chroot wheezy /bin/bash -c "apt-get install -y git vim screen usbutils"
+sudo chroot debian-stable /bin/bash -c "apt-get install -y git vim screen usbutils"
 
 # Build a disk image 
-dd if=/dev/zero of=wheezy.img bs=1M seek=1024 count=1
-mkfs.ext4 -F wheezy.img
-sudo mkdir -p /mnt/wheezy
-sudo mount -o loop wheezy.img /mnt/wheezy
-sudo cp -a wheezy/. /mnt/wheezy/.
-sudo umount /mnt/wheezy
+sudo virt-make-fs --format=qcow2 --size=+200M debian-stable rootfs.img
 ```
 
 Make a copy of the original image (the image file will be modified by QEMU):
 ``` bash
-cp wheezy.img wheezy-dirty.img
+cp rootfs.img rootfs-dirty.img
 ```
 
 Run QEMU:
 ``` bash
 qemu-system-x86_64 \
-  -hda wheezy-dirty.img \
+  -drive file=rootfs-dirty.img,index=0 \
   -m 20G -smp 4 \
   -net user,hostfwd=tcp::10022-:22 -net nic \
   -nographic \
   -kernel arch/x86/boot/bzImage -append "console=ttyS0 root=/dev/sda debug earlyprintk=serial slub_debug=QUZ"\
-  -enable-kvm \
-  -pidfile vm_pid \
-  > vm_log &
+  -enable-kvm -cpu host
 
 # Note: on CentOS: -net nic,vlan=0,model=e1000
 ```
 
-To stop QEMU:
-``` bash
-kill $(cat vm_pid)
-```
+To stop QEMU press Ctrl+A then X
 
 To run Trinity:
 ``` bash
