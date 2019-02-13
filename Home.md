@@ -5,7 +5,7 @@ KernelThreadSanitizer (KTSan)
 
 A dynamic data race error detector for Linux kernel.
 
-An early prototype based on Linux kernel 4.2 is [available](https://github.com/google/tsan-old).
+An early prototype based on Linux kernel 4.2 is [available](https://github.com/google/ktsan/tree/tsan-old).
 The development is on hold, but will be resumed at some point.
 A rebase onto Linux kernel 4.20 by @anatol can be found [here](https://github.com/google/ktsan).
 
