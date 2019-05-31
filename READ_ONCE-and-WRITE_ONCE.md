@@ -5,6 +5,7 @@ There are several reasons to use at least ```READ_ONCE``` and ```WRITE_ONCE``` f
 * [It makes code easier to understand](#it-makes-code-easier-to-understand)
 * [It is required by relevant standards](#it-is-required-by-relevant-standards)
 * [It enables automatic data race detection](#it-enables-automatic-data-race-detection)
+* [It is required for kernel memory model](#it-is-required-for-kernel-memory-model)
 
 And there are no reasons to not use them (see [Performance considerations](#performance-considerations) if you are worried about performance).
 
@@ -116,6 +117,12 @@ Even if you believe that none of nasty "optimizations" can happen for your code,
 ## It enables automatic data race detection
 
 If intentional accesses to shared memory are not marked in some way, then it is also impossible to automatically detect _non-intentional_ accesses to shared memory (that is, forgotten locks, accesses from wrong threads, inconsistent reads of uint64, etc). There are tools that try to find these unpleasant classes of bugs ([KTSAN](https://github.com/google/ktsan), [KernelStrider](http://lwn.net/Articles/588630/)), but they cannot accomplish this task while kernel source code is sprinkled with intentional racy accesses that are indistinguishable from bugs.
+
+## It is required for kernel memory model
+
+The [Kernel Memory Consistency Model](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/tools/memory-model/README)
+effort requires marking of all shared accesses. There is no way to give any
+formal semantics to unmarked accesses in C.
 
 ## Performance considerations
 
