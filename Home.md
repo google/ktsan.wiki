@@ -84,7 +84,7 @@ qemu-system-x86_64 \
   -m 20G -smp 4 \
   -net user,hostfwd=tcp::10022-:22 -net nic \
   -nographic \
-  -kernel arch/x86/boot/bzImage -append "console=ttyS0 root=/dev/sda debug earlyprintk=serial slub_debug=QUZ"\
+  -kernel arch/x86/boot/bzImage -append "console=ttyS0 root=/dev/sda rw debug earlyprintk=serial slub_debug=QUZ"\
   -enable-kvm -cpu host
 
 # Note: on CentOS: -net nic,vlan=0,model=e1000
