@@ -1,5 +1,7 @@
-KernelThreadSanitizer (KTSan)
-=============================
+Kernel Thread Sanitizer (KTSAN)
+===============================
+
+This page is about the KTSAN happens-before data-race detector. For an alternative approach using watchpoints, see [Kernel Concurrency Sanitizer (KCSAN)](https://github.com/google/ktsan/wiki/KCSAN).
 
 # Overview
 
