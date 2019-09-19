@@ -13,9 +13,9 @@ A rebase onto Linux kernel 4.20 by @anatol can be found [here](https://github.co
 
 More extensive documentation can be found [here](https://github.com/google/ktsan/blob/tsan-old/Documentation/ktsan.txt).
 
-The list of found bugs is available [here](https://github.com/google/ktsan/wiki/Found-Bugs).
+The list of found bugs is available [here](https://github.com/google/ktsan/wiki/KTSAN-Found-Bugs).
 
-Other random reports produced by the tool can be found [here](https://github.com/google/ktsan/wiki/Reports).
+Other random reports produced by the tool can be found [here](https://github.com/google/ktsan/wiki/KTSAN-Reports).
 Some of them might be false positive.
 
 To symbolize the reports you can use our [symbolizer script](https://github.com/google/sanitizers/blob/master/address-sanitizer/tools/kasan_symbolize.py).
