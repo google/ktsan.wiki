@@ -9,6 +9,11 @@ There are 2 branches related to KCSAN:
 
 * `kcsan-with-fixes <https://github.com/google/ktsan/tree/kcsan-with-fixes>`_: Contains KCSAN with various bugfixes for races detected; the commit messages for those bugfixes include the KCSAN report as-is.
 
+Testing
+-------
+
+We have been running KCSAN via `Syzkaller <https://github.com/google/syzkaller>`_ for several weeks, and have found numerous bugs (running for just 1 day found over 200 unique data-races).
+
 Rebase Strategy
 ---------------
 
