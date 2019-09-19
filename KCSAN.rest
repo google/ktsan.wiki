@@ -5,7 +5,7 @@ Kernel Concurrency Sanitizer (KCSAN) is a sampling watchpoint-based data-race de
 
 There are 2 branches related to KCSAN:
 
-* `kcsan <https://github.com/google/ktsan/tree/kcsan>`_: Contains KCSAN only, rebased on top of master.
+* `kcsan <https://github.com/google/ktsan/tree/kcsan>`_: Contains KCSAN only, rebased on top of `master <https://github.com/google/ktsan/tree/master>`_.
 
 * `kcsan-with-fixes <https://github.com/google/ktsan/tree/kcsan-with-fixes>`_: Contains KCSAN with various bugfixes for races detected; the commit messages for those bugfixes include the KCSAN report as-is.
 
