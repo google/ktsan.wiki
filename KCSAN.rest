@@ -12,7 +12,7 @@ There are 2 branches related to KCSAN:
 Testing
 -------
 
-We have been running KCSAN via `Syzkaller <https://github.com/google/syzkaller>`_ for several weeks, and have found numerous bugs (running for just 1 day found over 200 unique data-races).
+We have been running KCSAN via `Syzkaller <https://github.com/google/syzkaller>`_ for several weeks, and have found numerous bugs (initially in Sep 2019 running for just 1 day found over 200 unique data-races).
 
 Rebase Strategy
 ---------------
