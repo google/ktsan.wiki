@@ -5,24 +5,15 @@ This page is about the KTSAN happens-before data-race detector. For an alternati
 
 # Overview
 
-A dynamic data race error detector for Linux kernel.
+KTSAN is a a dynamic data-race error detector for the Linux kernel. It is related in its approach to user-space [Thread Sanitizer (TSAN)](https://clang.llvm.org/docs/ThreadSanitizer.html). The latest version (which tracks upstream stable releases) can be found in the [ktsan](https://github.com/google/ktsan/tree/ktsan) branch.
 
-An early prototype based on Linux kernel 4.2 is [available](https://github.com/google/ktsan/tree/tsan-old).
-The development is on hold, but will be resumed at some point.
-A rebase onto Linux kernel 4.20 by @anatol can be found [here](https://github.com/google/ktsan).
+More extensive documentation can be found in [Documentation](https://github.com/google/ktsan/blob/ktsan/Documentation/ktsan.txt) (currently somewhat outdated).
 
-More extensive documentation can be found [here](https://github.com/google/ktsan/blob/tsan-old/Documentation/ktsan.txt).
+The original prototype, which was written for Linux kernel version 4.2 can be found under the tag [ktsan_v4.2-with-fixes](https://github.com/google/ktsan/releases/tag/ktsan_v4.2-with-fixes) (includes various fixes for data-races found).
 
-The list of found bugs is available [here](https://github.com/google/ktsan/wiki/KTSAN-Found-Bugs).
+A list of some of the bugs found is available [here](https://github.com/google/ktsan/wiki/KTSAN-Found-Bugs).
 
-Other random reports produced by the tool can be found [here](https://github.com/google/ktsan/wiki/KTSAN-Reports).
-Some of them might be false positive.
-
-To symbolize the reports you can use our [symbolizer script](https://github.com/google/sanitizers/blob/master/address-sanitizer/tools/kasan_symbolize.py).
-The example of usage can be found on [kasan homepage](https://github.com/google/kasan/wiki).
-
-All the documentation below is written with the old 4.2 version in mind.
-
+To symbolize reports, we recommend using [syz-symbolize](https://github.com/google/syzkaller/blob/master/tools/syz-symbolize/symbolize.go) (part of the [Syzkaller](https://github.com/google/syzkaller) package).
 
 # Building And Running
 
@@ -99,36 +90,22 @@ To run Trinity:
 ssh -i ssh/id_rsa -p 10022 -o "StrictHostKeyChecking no" root@localhost "trinity --dangerous -q -m -C 16"
 ```
 
-# Other
+# Future Implementation Ideas
 
-## Rebasing on a new kernel release
+* Make some internal structures per CPU instead of per thread (VC cache, what else?). VCs themselves stay per thread.
 
-Right now there are two branches with KTSAN-related changes: `tsan` and `tsan-fixes`.
-The `tsan-fixes` branch only contains fixes to the upstream kernel.
-The `tsan` branch contains both, KTSAN changes and fixes from `tsan-fixes`.
+* Monitor some kernel thread scheduler events (thread execution started/stopped on CPU).
 
-When rebasing KTSAN on a new kernel release, do the following:
+* Disable interrupts during TSAN events (kernel scheduler events, synchronization events) (CLI, STI).
 
-1. Pull changes from upstream `master` to local `master`.
-2. Rebase `tsan-fixes` on top of master.
-3. Rebase `tsan` on top of `master` leaving out the commits that are in `tsan-fixes`.
-4. Merge `tsan-fixes` into `tsan`.
-5. Push `master`, `tsan` and `tsan-fixes` to origin.
+* Use 4 bytes per slot: 1 for thread id, 2 for clock, 1 for everything else (flags, ...).
 
-It's possible to automate step 3 using [this script](https://gist.github.com/xairy/5fb26f702804a84141c4):
-```
-# When on tsan branch:
-GIT_SEQUENCE_EDITOR=./magic.py git rebase -i master
-```
+* Different threads might have the same thread id (only 256 different values available).
 
-## Some implementation ideas
+* When clock overflows it is possible to change thread id and connect "old" and "new" threads with a happens-before relation.
 
-  * Make some internal structures per CPU instead of per thread (VC cache, what else?). VCs themselves stay per thread.
-  * Monitor some kernel thread scheduler events (thread execution started/stopped on CPU).
-  * Disable interrupts during TSan events (kernel scheduler events, synchronization events) (CLI, STI).
-  * Use 4 bytes per slot: 1 for thread id, 2 for clock, 1 for everything else (flags, ...).
-  * Different threads might have the same thread id (only 256 different values available).
-  * When clock overflows it is possible to change thread id and connect "old" and "new" threads with a happens-before relation.
-  * Find races in both kmalloc and vmalloc ranges.
-  * Use two-level shadow memory mapping scheme for now.
-  * Do a flush when we run out of clocks. The flush might work as follows. There is a global epoch variable which is increased during each flush. Each thread have a local epoch variable. When a thread is starting it will flush itself if the thread local epoch is less than the global one.
+* Find races in both kmalloc and vmalloc ranges.
+
+* Use two-level shadow memory mapping scheme for now.
+
+* Do a flush when we run out of clocks. The flush might work as follows. There is a global epoch variable which is increased during each flush. Each thread have a local epoch variable. When a thread is starting it will flush itself if the thread local epoch is less than the global one.
