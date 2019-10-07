@@ -3,11 +3,13 @@ Kernel Concurrency Sanitizer (KCSAN)
 
 Kernel Concurrency Sanitizer (KCSAN) is a sampling watchpoint-based data-race detector. More details can be found in `Documentation <https://github.com/google/ktsan/blob/kcsan/Documentation/dev-tools/kcsan.rst>`_.
 
-There are 2 branches related to KCSAN:
+There is one main branch related to KCSAN:
 
-* `kcsan <https://github.com/google/ktsan/tree/kcsan>`_: Contains KCSAN only, rebased on top of stable upstream kernel.
+* `kcsan <https://github.com/google/ktsan/tree/kcsan>`_: Contains KCSAN only, rebased on top of stable upstream kernel (as long as KCSAN is not yet upstream).
 
-* `kcsan-with-fixes <https://github.com/google/ktsan/tree/kcsan-with-fixes>`_: Contains KCSAN with various bugfixes for races detected (*not exhaustive, only for bugs reported very frequently*); the commit messages for those bugfixes include the KCSAN report as-is. When a fix gets accepted upstream, we remove it from the ``kcsan-with-fixes`` branch.
+Some tags of interest:
+
+* `kcsan_v5.3-with-fixes <https://github.com/google/ktsan/releases/tag/kcsan_v5.3-with-fixes>`_: Contains initial KCSAN release with various bugfixes for races detected -- *not exhaustive, only for bugs reported very frequently in order to suppress them in initial testing*; the commit messages for those bugfixes include the KCSAN report as-is.
 
 Testing
 -------
@@ -21,7 +23,9 @@ Rebase Strategy
 
 To rebase KCSAN against latest upstream tree:
 
-1. ``git rebase <upstream> kcsan``
-2. ``git rebase -i --onto kcsan $(git log --format=oneline kcsan-with-fixes | grep -v 'BUG: KCSAN' | head -n 1 | cut -d " " -f 1) kcsan-with-fixes``
+* ``git rebase <upstream> kcsan``
+* Then force-push ``kcsan``.
 
-Then force-push ``kcsan`` and ``kcsan-with-fixes``.
+Rebasing KCSAN with fixes on top can be done as follows:
+
+* ``git rebase -i --onto kcsan $(git log --format=oneline <my-branch-with-fixes> | grep -v 'BUG: KCSAN' | head -n 1 | cut -d " " -f 1) <my-branch-with-fixes>``
