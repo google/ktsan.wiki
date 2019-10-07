@@ -9,14 +9,19 @@ There is one main branch related to KCSAN:
 
 Some tags of interest:
 
-* `kcsan_v5.3-with-fixes <https://github.com/google/ktsan/releases/tag/kcsan_v5.3-with-fixes>`_: Contains initial KCSAN release with various bugfixes for races detected -- *not exhaustive, only for bugs reported very frequently in order to suppress them in initial testing*; the commit messages for those bugfixes include the KCSAN report as-is.
+* `kcsan_v5.3-with-fixes <https://github.com/google/ktsan/releases/tag/kcsan_v5.3-with-fixes>`_: Contains initial KCSAN release with various bug-fixes for races detected -- *not exhaustive, only for bugs reported very frequently in order to suppress them in initial testing*; the commit messages for those bugfixes include the KCSAN report as-is.
 
-Testing
--------
+Testing & Fuzzing
+-----------------
 
 Initially (Sep 2019) we have been running KCSAN via `Syzkaller <https://github.com/google/syzkaller>`_ for several weeks, and have found numerous bugs (running for just 2 days found over 300 unique data-races).
 
 We now have a `public Syzkaller instance <https://syzkaller.appspot.com/upstream?manager=ci2-upstream-kcsan-gce>`_. Bugs will slowly appear on the dashboard, currently after moderation only, to keep the volume of reported bugs manageable.
+
+Note on Data-Races
+~~~~~~~~~~~~~~~~~~
+
+Although some data-races are due to logic bugs, or missed synchronization elsewhere, we expect a large number of data-races to be due to concurrent *plain* accesses that if they were properly marked atomic would not be bugs. This `LWN article <https://lwn.net/Articles/793253/>`_ provides good background why such data-races are issues.
 
 Rebase Strategy
 ---------------
