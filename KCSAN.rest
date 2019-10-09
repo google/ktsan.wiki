@@ -19,9 +19,11 @@ Initially (Sep 2019) we have been running KCSAN via `Syzkaller <https://github.c
 We now have a `public Syzkaller instance <https://syzkaller.appspot.com/upstream?manager=ci2-upstream-kcsan-gce>`_. Bugs will slowly appear on the dashboard, currently after moderation only, to keep the volume of reported bugs manageable.
 
 Note on Data-Races
-~~~~~~~~~~~~~~~~~~
+------------------
 
-Although some data-races are due to logic bugs, or missed synchronization elsewhere, we expect a large number of data-races to be due to concurrent *plain* accesses that if they were properly marked atomic would not be bugs. This `LWN article <https://lwn.net/Articles/793253/>`_ provides good background why such data-races are issues.
+KCSAN detects `data-races according to the LKMM <https://github.com/google/ktsan/blob/kcsan/Documentation/dev-tools/kcsan.rst#data-races>`_. Although some data-races are due to logic bugs, or missed synchronization elsewhere, we expect a large number of data-races to be due to concurrent *plain* accesses.
+
+We want to point out that racing accesses that are not considered logic bugs ("`benign <https://www.usenix.org/legacy/events/hotpar11/tech/final_files/Boehm.pdf>`_"), are still *data*-races while not marked atomic (``READ_ONCE``, ``WRITE_ONCE``, ``atomic_t``, etc.) and behaviour may still be undefined -- this `LWN article <https://lwn.net/Articles/793253/>`_ provides good background why such data-races are problems, with some more info on our `wiki page <READ_ONCE-and-WRITE_ONCE>`_.
 
 Rebase Strategy
 ---------------
