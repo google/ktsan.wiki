@@ -6,6 +6,7 @@ There are several reasons to use at least ```READ_ONCE``` and ```WRITE_ONCE``` f
 * [It is required by relevant standards](#it-is-required-by-relevant-standards)
 * [It enables automatic data race detection](#it-enables-automatic-data-race-detection)
 * [It is required for kernel memory model](#it-is-required-for-kernel-memory-model)
+* [It may improve performance](#it-may-improve-performance)
 
 And there are no reasons to not use them (see [Performance considerations](#performance-considerations) if you are worried about performance).
 
@@ -123,6 +124,45 @@ If intentional accesses to shared memory are not marked in some way, then it is 
 The [Kernel Memory Consistency Model](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/tools/memory-model/README)
 effort requires marking of all shared accesses. There is no way to give any
 formal semantics to unmarked accesses in C.
+
+## It may improve performance
+
+Consider a common way to avoid write sharing:
+
+```c
+if (foo->bar != x)
+	foo->bar = x;
+```
+
+On most architectures compiler if free to compile this as:
+
+```c
+foo->bar = x;
+```
+
+This is a legal transformation for C code. However, it introduces the write sharing we wanted to avoid. Looking at this sole example, one may conclude that a sane compiler should never do such transformation. But consider another example:
+
+```c
+if (foo->bar == 1)
+	DEBUG_ONLY_OR_DISABLED_IN_CURRENT_CONFIG();
+else
+	*foo->bar = 1;
+```
+
+This is a single-threaded logic where we want to, say, invoke a debug check on second and subsequent iterations. For this code we do want compiler to transform this to (assuming foo->bar is used somewhere else, or compiler can't prove otherwise):
+
+```c
+*foo->bar = 1;
+```
+
+At this point it becomes reasonable from performance perspective too to express the original example as:
+
+```c
+if (READ_ONCE(foo->bar) != x)
+	WRITE_ONCE(foo->bar, x);
+```
+
+If compiler sees that it deals with concurrent code, it may use a different set of heuristics for optimization and, in particular, recognize this write-sharing-avoidance pattern and preserve it.
 
 ## Performance considerations
 
