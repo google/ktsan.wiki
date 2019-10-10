@@ -36,3 +36,16 @@ To rebase KCSAN against latest upstream tree:
 Rebasing KCSAN with fixes on top can be done as follows:
 
 * ``git rebase -i --onto kcsan $(git log --format=oneline <my-branch-with-fixes> | grep -v 'BUG: KCSAN' | head -n 1 | cut -d " " -f 1) <my-branch-with-fixes>``
+
+Upstream Fixes of Data-Races found by KCSAN
+-------------------------------------------
+
+This is a list of known upstream fixes for data-races found by KCSAN. Last updated: Oct 10, 2019.
+
+v5.3:
+
+* `rcu: Fix data-race due to atomic_t copy-by-value <https://lore.kernel.org/lkml/20191009155743.202142-1-elver@google.com/>`_
+* `rcu: avoid data-race in rcu_gp_fqs_check_wake() <https://lore.kernel.org/lkml/20191009212154.24709-1-edumazet@google.com/>`_
+* `rcu: exp: Avoid race on lockless rcu_node::expmask loop <https://lore.kernel.org/lkml/20191008025056.GA2701514@tardis/>`_
+* `stop_machine: avoid potential race behaviour <https://lore.kernel.org/lkml/20191007104536.27276-1-mark.rutland@arm.com/>`_
+* `taskstats: fix data-race <https://lore.kernel.org/lkml/20191009114809.8643-1-christian.brauner@ubuntu.com/>`_ | `report <https://lore.kernel.org/lkml/0000000000009b403005942237bf@google.com/>`_
