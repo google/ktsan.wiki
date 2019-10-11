@@ -44,6 +44,7 @@ This is a list of known upstream fixes for data-races found by KCSAN. Last updat
 
 v5.3:
 
+* `tcp: address KCSAN reports in tcp_poll() (part I) <https://lore.kernel.org/netdev/20191011031746.16220-1-edumazet@google.com/>`_
 * `rcu: Fix data-race due to atomic_t copy-by-value <https://lore.kernel.org/lkml/20191009155743.202142-1-elver@google.com/>`_
 * `rcu: avoid data-race in rcu_gp_fqs_check_wake() <https://lore.kernel.org/lkml/20191009212154.24709-1-edumazet@google.com/>`_
 * `rcu: exp: Avoid race on lockless rcu_node::expmask loop <https://lore.kernel.org/lkml/20191008025056.GA2701514@tardis/>`_
