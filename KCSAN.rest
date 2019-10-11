@@ -40,7 +40,7 @@ Rebasing KCSAN with fixes on top can be done as follows:
 Upstream Fixes of Data-Races found by KCSAN
 -------------------------------------------
 
-This is a list of known upstream fixes for data-races found by KCSAN. Last updated: Oct 10, 2019.
+This is a list of known upstream fixes for data-races found by KCSAN. Last updated: Oct 11, 2019.
 
 v5.3:
 
