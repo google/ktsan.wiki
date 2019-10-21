@@ -40,10 +40,11 @@ Rebasing KCSAN with fixes on top can be done as follows:
 Upstream Fixes of Data-Races found by KCSAN
 -------------------------------------------
 
-This is a list of known upstream fixes for data-races found by KCSAN. Last updated: Oct 14, 2019.
+This is a list of known upstream fixes for data-races found by KCSAN. Last updated: Oct 21, 2019.
 
 v5.3:
 
+* `proc: fix inode uid/gid writeback race <http://lkml.kernel.org/r/20191020173010.GA14744@avx2>`_
 * `netfilter: conntrack: avoid possible false sharing <https://lore.kernel.org/netdev/20191009212451.0522979f@cakuba.netronome.com/T/>`_
 * `tcp: address KCSAN reports in tcp_poll() (part I) <https://lore.kernel.org/netdev/20191011031746.16220-1-edumazet@google.com/>`_
 * `rcu: Fix data-race due to atomic_t copy-by-value <https://lore.kernel.org/lkml/20191009155743.202142-1-elver@google.com/>`_
