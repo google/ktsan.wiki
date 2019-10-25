@@ -44,6 +44,7 @@ This is a list of known upstream fixes for data-races found by KCSAN. Last updat
 
 v5.3:
 
+* `udp: fix data-race in udp_set_dev_scratch() <http://lkml.kernel.org/r/20191024184331.28920-1-edumazet@google.com>`_
 * `net: avoid KCSAN splats <https://lore.kernel.org/netdev/20191024054452.81661-1-edumazet@google.com/>`_
 * `proc: fix inode uid/gid writeback race <http://lkml.kernel.org/r/20191020173010.GA14744@avx2>`_
 * `netfilter: conntrack: avoid possible false sharing <https://lore.kernel.org/netdev/20191009212451.0522979f@cakuba.netronome.com/T/>`_
