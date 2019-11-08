@@ -44,6 +44,7 @@ This is a list of known upstream fixes due to data races found by KCSAN. Last up
 
 v5.3:
 
+* `tcp: fix data-race in tcp_recvmsg() <http://lkml.kernel.org/r/20191106205933.149697-1-edumazet@google.com>`_
 * `net: introduce u64_stats_t <http://lkml.kernel.org/r/20191108002722.129055-1-edumazet@google.com>`_
 * `inetpeer: fix data-race in inet_putpeer / inet_putpeer <http://lkml.kernel.org/r/20191107183042.6286-1-edumazet@google.com>`_
 * `list: add hlist_unhashed_lockless() <http://lkml.kernel.org/r/20191107193738.195914-1-edumazet@google.com>`_
