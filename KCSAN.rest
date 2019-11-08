@@ -44,6 +44,9 @@ This is a list of known upstream fixes due to data races found by KCSAN. Last up
 
 v5.3:
 
+* `net: introduce u64_stats_t <http://lkml.kernel.org/r/20191108002722.129055-1-edumazet@google.com>`_
+* `inetpeer: fix data-race in inet_putpeer / inet_putpeer <http://lkml.kernel.org/r/20191107183042.6286-1-edumazet@google.com>`_
+* `list: add hlist_unhashed_lockless() <http://lkml.kernel.org/r/20191107193738.195914-1-edumazet@google.com>`_
 * `hrtimer: Annotate lockless access to timer->state <https://lore.kernel.org/lkml/20191106174804.74723-1-edumazet@google.com/>`_
 * `ipv6: fixes rt6_probe() and fib6_nh->last_probe init <https://lore.kernel.org/netdev/20191107024509.87121-1-edumazet@google.com/>`_
 * `net: silence data-races on sk_backlog.tail <https://lore.kernel.org/netdev/20191106180411.113080-1-edumazet@google.com/>`_
