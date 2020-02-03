@@ -21,18 +21,6 @@ KCSAN detects `data races according to the LKMM <https://github.com/google/ktsan
 
 We want to point out that racing accesses that are not considered logic bugs ("`benign <https://www.usenix.org/legacy/events/hotpar11/tech/final_files/Boehm.pdf>`_"), are still *data*-races while not marked atomic (``READ_ONCE``, ``WRITE_ONCE``, ``atomic_t``, etc.) and behaviour may still be undefined -- this `LWN article <https://lwn.net/Articles/793253/>`_ provides good background why such data races are problems, with some more info on our `wiki page <READ_ONCE-and-WRITE_ONCE>`_.
 
-Rebase Strategy
----------------
-
-To rebase KCSAN against latest upstream tree:
-
-* ``git rebase <upstream> kcsan``
-* Then force-push ``kcsan``.
-
-Rebasing KCSAN with fixes on top can be done as follows:
-
-* ``git rebase -i --onto kcsan $(git log --format=oneline <my-branch-with-fixes> | grep -v 'BUG: KCSAN' | head -n 1 | cut -d " " -f 1) <my-branch-with-fixes>``
-
 Upstream Fixes of Data Races found by KCSAN
 -------------------------------------------
 
