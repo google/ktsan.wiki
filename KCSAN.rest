@@ -24,16 +24,23 @@ We want to point out that racing accesses that are not considered logic bugs ("`
 Upstream Fixes of Data Races found by KCSAN
 -------------------------------------------
 
-This is a list of known upstream fixes due to data races found by KCSAN. Last updated: Nov 08, 2019.
+This is a list of known upstream fixes due to data races found by KCSAN. Last updated: Feb 11, 2020.
 
-v5.3:
-
+* `skbuff: fix a data race in skb_queue_len() <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=86b18aaa2b5b5bb48e609cd591b3d2d0fdbe0442>`_
+* `debugobjects: Fix various data races <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=35fd7a637c42bb54ba4608f4d40ae6e55fc88781>`_
+* `tick/sched: Annotate lockless access to last_jiffies_update <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=de95a991bb72e009f47e0c4bbc90fc5f594588d5>`_
+* `rcu: Use WRITE_ONCE() for assignments to ->pprev for hlist_nulls <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=860c8802ace14c646864795e057349c9fb2d60ad>`_
+* `rcu: Avoid data-race in rcu_gp_fqs_check_wake() <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=6935c3983b246d5fbfebd3b891c825e65c118f2d>`_
+* `locking/spinlock/debug: Fix various data races <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=1a365e822372ba24c9da0822bc583894f6f3d821>`_
+* `vfs: mark pipes and sockets as stream-like file descriptors <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=d8e464ecc17b4444e9a3e148a9748c4828c6328c>`_
+* `sctp: cache netns in sctp_ep_common <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=312434617cb16be5166316cf9d08ba760b1042a1>`_
+* `tun: fix data-race in gro_normal_list() <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=c39e342a050a4425348e6fe7f75827c0a1a7ebc5>`_
 * `tcp: fix data-race in tcp_recvmsg() <http://lkml.kernel.org/r/20191106205933.149697-1-edumazet@google.com>`_
 * `net: introduce u64_stats_t <http://lkml.kernel.org/r/20191108002722.129055-1-edumazet@google.com>`_
 * `inetpeer: fix data-race in inet_putpeer / inet_putpeer <http://lkml.kernel.org/r/20191107183042.6286-1-edumazet@google.com>`_
 * `list: add hlist_unhashed_lockless() <http://lkml.kernel.org/r/20191107193738.195914-1-edumazet@google.com>`_
 * `hrtimer: Annotate lockless access to timer->state <https://lore.kernel.org/lkml/20191106174804.74723-1-edumazet@google.com/>`_
-* `ipv6: fixes rt6_probe() and fib6_nh->last_probe init <https://lore.kernel.org/netdev/20191107024509.87121-1-edumazet@google.com/>`_
+* `ipv6: fixes rt6_probe() and fib6_nh->last_probe init <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=1bef4c223b8588cf50433bdc2c6953d82949b3b3>`_ | `lkml <https://lore.kernel.org/netdev/20191107024509.87121-1-edumazet@google.com/>`_
 * `net: silence data-races on sk_backlog.tail <https://lore.kernel.org/netdev/20191106180411.113080-1-edumazet@google.com/>`_
 * `net: various KCSAN inspired fixes <https://lore.kernel.org/netdev/20191105221154.232754-1-edumazet@google.com/>`_
 * `rcu: Use READ_ONCE() for ->expmask in rcu_read_unlock_special() <http://lkml.kernel.org/r/20191104162652.GC20975@paulmck-ThinkPad-P72>`_
@@ -46,7 +53,7 @@ v5.3:
 * `netfilter: conntrack: avoid possible false sharing <https://lore.kernel.org/netdev/20191009212451.0522979f@cakuba.netronome.com/T/>`_
 * `tun: remove possible false sharing in tun_flow_update() <http://lkml.kernel.org/r/20191009162002.19360-1-edumazet@google.com>`_
 * `tcp: address KCSAN reports in tcp_poll() (part I) <https://lore.kernel.org/netdev/20191011031746.16220-1-edumazet@google.com/>`_
-* `rcu: Fix data-race due to atomic_t copy-by-value <https://lore.kernel.org/lkml/20191009155743.202142-1-elver@google.com/>`_
+* `rcu: Fix data-race due to atomic_t copy-by-value <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=6cf539a87a61a4fbc43f625267dbcbcf283872ed>`_ | `lkml <https://lore.kernel.org/lkml/20191009155743.202142-1-elver@google.com/>`_
 * `rcu: avoid data-race in rcu_gp_fqs_check_wake() <https://lore.kernel.org/lkml/20191009212154.24709-1-edumazet@google.com/>`_
 * `rcu: exp: Avoid race on lockless rcu_node::expmask loop <https://lore.kernel.org/lkml/20191008025056.GA2701514@tardis/>`_
 * `stop_machine: avoid potential race behaviour <https://lore.kernel.org/lkml/20191007104536.27276-1-mark.rutland@arm.com/>`_
