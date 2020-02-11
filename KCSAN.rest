@@ -31,6 +31,7 @@ This is a list of known upstream fixes due to data races found by KCSAN. Last up
 * `tick/sched: Annotate lockless access to last_jiffies_update <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=de95a991bb72e009f47e0c4bbc90fc5f594588d5>`_
 * `rcu: Use WRITE_ONCE() for assignments to ->pprev for hlist_nulls <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=860c8802ace14c646864795e057349c9fb2d60ad>`_
 * `rcu: Avoid data-race in rcu_gp_fqs_check_wake() <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=6935c3983b246d5fbfebd3b891c825e65c118f2d>`_
+* `tomoyo: Use atomic_t for statistics counter <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=a8772fad0172aeae339144598b809fd8d4823331>`_
 * `locking/spinlock/debug: Fix various data races <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=1a365e822372ba24c9da0822bc583894f6f3d821>`_
 * `vfs: mark pipes and sockets as stream-like file descriptors <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=d8e464ecc17b4444e9a3e148a9748c4828c6328c>`_
 * `sctp: cache netns in sctp_ep_common <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=312434617cb16be5166316cf9d08ba760b1042a1>`_
