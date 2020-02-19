@@ -5,7 +5,9 @@ Kernel Concurrency Sanitizer (KCSAN) is a sampling watchpoint-based data race de
 
 There is one main branch related to KCSAN:
 
-* `kcsan <https://github.com/google/ktsan/tree/kcsan>`_: Contains KCSAN only, rebased on top of stable upstream kernel (as long as KCSAN is not yet upstream).
+* `kcsan <https://github.com/google/ktsan/tree/kcsan>`_: This version is the current development branch, that is also deployed on syzbot (as long as KCSAN is not yet upstream).
+
+The latest stable version can be found in the `rcu tree <https://git.kernel.org/pub/scm/linux/kernel/git/paulmck/linux-rcu.git/log/?h=kcsan>`_.
 
 Testing & Fuzzing
 -----------------
