@@ -7,7 +7,7 @@ There is one main branch related to KCSAN:
 
 * `kcsan <https://github.com/google/ktsan/tree/kcsan>`_: This version is the current development branch, that is also deployed on syzbot (as long as KCSAN is not yet upstream).
 
-The latest stable version can be found in the `rcu tree <https://git.kernel.org/pub/scm/linux/kernel/git/paulmck/linux-rcu.git/log/?h=kcsan>`_.
+The latest stable version can be found in the `rcu tree <https://git.kernel.org/pub/scm/linux/kernel/git/paulmck/linux-rcu.git/log/?h=kcsan>`_, or also `linux-next <https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/log/>`_.
 
 Testing & Fuzzing
 -----------------
