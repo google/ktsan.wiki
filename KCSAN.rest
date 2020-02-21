@@ -31,6 +31,28 @@ This is a list of known upstream fixes due to data races found by KCSAN. Last up
 * `mm: annotate a data race in page_zonenum() <https://lore.kernel.org/patchwork/patch/1194300/>`_
 * `mm/mempool: fix a data race in mempool_free() <https://lore.kernel.org/patchwork/patch/1192684/>`_
 * `ext4: fix a data race in EXT4_I(inode)->i_disksize <https://lore.kernel.org/patchwork/patch/1190562/>`_
+* `rcutorture: Annotation lockless accesses to rcu_torture_current <https://lore.kernel.org/patchwork/patch/1195006/>`_
+* `rcutorture: Add READ_ONCE() to rcu_torture_count and rcu_torture_batch <https://lore.kernel.org/patchwork/patch/1195005/>`_
+* `rcutorture: Fix stray access to rcu_fwd_cb_nodelay <https://lore.kernel.org/patchwork/patch/1195004/>`_
+* `rcutorture: Fix rcu_torture_one_read()/rcu_torture_writer() data race <https://lore.kernel.org/patchwork/patch/1195003/>`_
+* `srcu: Add READ_ONCE() to srcu_struct ->srcu_gp_seq load <https://lore.kernel.org/patchwork/patch/1194990/>`_
+* `srcu: Fix process_srcu()/srcu_batches_completed() datarace <https://lore.kernel.org/patchwork/patch/1194989/>`_
+* `srcu: Fix __call_srcu()/srcu_get_delay() datarace <https://lore.kernel.org/patchwork/patch/1194988/>`_
+* `srcu: Fix __call_srcu()/process_srcu() datarace <https://lore.kernel.org/patchwork/patch/1194987/>`_
+* `rcu-tasks: *_ONCE() for rcu_tasks_cbs_head <https://lore.kernel.org/patchwork/patch/1194983/>`_
+* `rcu: Add WRITE_ONCE() to rcu_state ->gp_start <https://lore.kernel.org/patchwork/patch/1194955/>`_
+* `rcu: Add *_ONCE() to rcu_node ->boost_kthread_status <https://lore.kernel.org/patchwork/patch/1194952/>`_
+* `rcu: Add *_ONCE() to rcu_data ->rcu_forced_tick <https://lore.kernel.org/patchwork/patch/1194951/>`_
+* `rcu: Add READ_ONCE() to rcu_data ->gpwrap <https://lore.kernel.org/patchwork/patch/1194950/>`_
+* `rcu: *_ONCE() for grace-period progress indicators <https://lore.kernel.org/patchwork/patch/1194948/>`_
+* `rcu: Add READ_ONCE() to rcu_segcblist ->tails <https://lore.kernel.org/patchwork/patch/1194947/>`_
+* `rcu: Add WRITE_ONCE() to rcu_node ->qsmaskinitnext <https://lore.kernel.org/patchwork/patch/1194945/>`_
+* `locking/rtmutex: rcu: Add WRITE_ONCE() to rt_mutex ->owner <https://lore.kernel.org/patchwork/patch/1194946/>`_
+* `rcu: Add WRITE_ONCE() to rcu_state ->gp_req_activity <https://lore.kernel.org/patchwork/patch/1194944/>`_
+* `rcu: Add READ_ONCE() to rcu_node ->gp_seq <https://lore.kernel.org/patchwork/patch/1194943/>`_
+* `rcu: Add WRITE_ONCE to rcu_node ->exp_seq_rq store <https://lore.kernel.org/patchwork/patch/1194942/>`_
+* `rcu: Add WRITE_ONCE() to rcu_node ->qsmask update <https://lore.kernel.org/patchwork/patch/1194941/>`_
+* `rcu: Fix exp_funnel_lock()/rcu_exp_wait_wake() datarace <https://lore.kernel.org/patchwork/patch/1194939/>`_
 * `skbuff: fix a data race in skb_queue_len() <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=86b18aaa2b5b5bb48e609cd591b3d2d0fdbe0442>`_
 * `debugobjects: Fix various data races <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=35fd7a637c42bb54ba4608f4d40ae6e55fc88781>`_
 * `tick/sched: Annotate lockless access to last_jiffies_update <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=de95a991bb72e009f47e0c4bbc90fc5f594588d5>`_
