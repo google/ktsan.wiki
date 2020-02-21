@@ -26,7 +26,7 @@ We want to point out that racing accesses that are not considered logic bugs ("`
 Upstream Fixes of Data Races found by KCSAN
 -------------------------------------------
 
-This is a list of known upstream fixes due to data races found by KCSAN. Last updated: Feb 11, 2020.
+This is a list of known upstream fixes due to data races found by KCSAN. Last updated: Feb 21, 2020.
 
 * `mm: annotate a data race in page_zonenum() <https://lore.kernel.org/patchwork/patch/1194300/>`_
 * `mm/mempool: fix a data race in mempool_free() <https://lore.kernel.org/patchwork/patch/1192684/>`_
