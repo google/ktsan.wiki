@@ -28,6 +28,9 @@ Upstream Fixes of Data Races found by KCSAN
 
 This is a list of known upstream fixes due to data races found by KCSAN. Last updated: Feb 11, 2020.
 
+* `mm: annotate a data race in page_zonenum() <https://lore.kernel.org/patchwork/patch/1194300/>`_
+* `mm/mempool: fix a data race in mempool_free() <https://lore.kernel.org/patchwork/patch/1192684/>`_
+* `ext4: fix a data race in EXT4_I(inode)->i_disksize <https://lore.kernel.org/patchwork/patch/1190562/>`_
 * `skbuff: fix a data race in skb_queue_len() <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=86b18aaa2b5b5bb48e609cd591b3d2d0fdbe0442>`_
 * `debugobjects: Fix various data races <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=35fd7a637c42bb54ba4608f4d40ae6e55fc88781>`_
 * `tick/sched: Annotate lockless access to last_jiffies_update <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=de95a991bb72e009f47e0c4bbc90fc5f594588d5>`_
