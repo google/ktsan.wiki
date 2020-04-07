@@ -1,5 +1,5 @@
-Kernel Concurrency Sanitizer (KCSAN)
-====================================
+The Kernel Concurrency Sanitizer (KCSAN)
+========================================
 
 Kernel Concurrency Sanitizer (KCSAN) is a sampling watchpoint-based data race detector for the Linux kernel. More details can be found in `Documentation <https://github.com/google/ktsan/blob/kcsan/Documentation/dev-tools/kcsan.rst>`_.
 
@@ -12,7 +12,7 @@ The latest stable version of KCSAN can be found in the `rcu tree <https://git.ke
 Testing & Fuzzing
 -----------------
 
-We have a `public Syzkaller instance <https://syzkaller.appspot.com/upstream?manager=ci2-upstream-kcsan-gce>`_. Bugs will slowly appear on the dashboard, currently after moderation only, to keep the volume of reported bugs manageable.
+We have a `public Syzkaller instance <https://syzkaller.appspot.com/upstream?manager=ci2-upstream-kcsan-gce>`_. Reports will appear on the dashboard after internal review, to keep the volume of bugs manageable (which gives us a chance to carefully react to KCSAN reports while best practices are still evolving).
 
 Upstream Fixes of Data Races found by KCSAN
 -------------------------------------------
