@@ -1,18 +1,16 @@
 The Kernel Concurrency Sanitizer (KCSAN)
 ========================================
 
-Kernel Concurrency Sanitizer (KCSAN) is a sampling watchpoint-based data race detector for the Linux kernel. More details can be found in `Documentation <https://github.com/google/ktsan/blob/kcsan/Documentation/dev-tools/kcsan.rst>`_.
+The Kernel Concurrency Sanitizer (KCSAN) is a watchpoint based dynamic race detector for the Linux kernel. More details can be found in `Documentation/dev-tools/kcsan.rst <https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/tree/Documentation/dev-tools/kcsan.rst>`_.
 
-There is one main branch related to KCSAN:
+The latest version of KCSAN can be found in `linux-next <https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/log/kernel/kcsan>`_.
 
-* `kcsan <https://github.com/google/ktsan/tree/kcsan>`_: This version is the current development branch, that is also deployed on syzbot (as long as KCSAN is not yet upstream).
+(KCSAN is currently not yet in mainline.)
 
-The latest stable version of KCSAN can be found in the `rcu tree <https://git.kernel.org/pub/scm/linux/kernel/git/paulmck/linux-rcu.git/log/?h=kcsan>`_, or also `linux-next <https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/log/kernel/kcsan>`_.
+Continuous Testing & Fuzzing
+----------------------------
 
-Testing & Fuzzing
------------------
-
-We have a `public Syzkaller instance <https://syzkaller.appspot.com/upstream?manager=ci2-upstream-kcsan-gce>`_. Reports will appear on the dashboard after internal review, to keep the volume of bugs manageable (which gives us a chance to carefully react to KCSAN reports while best practices are still evolving).
+We have a `public syzbot instance <https://syzkaller.appspot.com/upstream?manager=ci2-upstream-kcsan-gce>`_. Reports will appear on the dashboard after internal review, to keep the volume of bugs manageable (which gives us a chance to carefully react to KCSAN reports while best practices are still evolving).
 
 Upstream Fixes of Data Races found by KCSAN
 -------------------------------------------
