@@ -1,5 +1,5 @@
-The Kernel Concurrency Sanitizer (KCSAN)
-========================================
+Kernel Concurrency Sanitizer (KCSAN)
+====================================
 
 The Kernel Concurrency Sanitizer (KCSAN) is a watchpoint based dynamic race detector for the Linux kernel. More details can be found in `Documentation/dev-tools/kcsan.rst <https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/tree/Documentation/dev-tools/kcsan.rst>`_.
 
