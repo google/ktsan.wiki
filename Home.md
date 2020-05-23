@@ -1,23 +1,23 @@
 Kernel Thread Sanitizer (KTSAN)
 ===============================
 
-This page is about the KTSAN happens-before data-race detector. For an alternative approach using watchpoints, see [Kernel Concurrency Sanitizer (KCSAN)](https://github.com/google/ktsan/wiki/KCSAN).
+This page is about the KTSAN happens-before Linux kernel data-race detector. The project is currently on-hold.
 
-# Overview
+For an alternative approach using watchpoints, see [Kernel Concurrency Sanitizer (KCSAN)](https://github.com/google/ktsan/wiki/KCSAN).
+
+## Overview
 
 KTSAN is a a dynamic data-race error detector for the Linux kernel. It is related in its approach to user-space [Thread Sanitizer (TSAN)](https://clang.llvm.org/docs/ThreadSanitizer.html). The latest version (which tracks upstream stable releases) can be found in the [ktsan](https://github.com/google/ktsan/tree/ktsan) branch.
 
 More extensive documentation can be found in [Documentation](https://github.com/google/ktsan/blob/ktsan/Documentation/ktsan.txt) (currently somewhat outdated).
 
-The original prototype, which was written for Linux kernel version 4.2 can be found under the tag [ktsan_v4.2-with-fixes](https://github.com/google/ktsan/releases/tag/ktsan_v4.2-with-fixes) (includes various fixes for data-races found).
+The original prototype, which was written for Linux kernel version 4.2 can be found under the tag [ktsan_v4.2-with-fixes](https://github.com/google/ktsan/releases/tag/ktsan_v4.2-with-fixes) (includes various fixes for found data-races).
 
-A list of some of the bugs found is available [here](https://github.com/google/ktsan/wiki/KTSAN-Found-Bugs).
+A list of some of the found bugs is available [here](https://github.com/google/ktsan/wiki/KTSAN-Found-Bugs).
 
-To symbolize reports, we recommend using [syz-symbolize](https://github.com/google/syzkaller/blob/master/tools/syz-symbolize/symbolize.go) (part of the [Syzkaller](https://github.com/google/syzkaller) package).
+To symbolize reports, use [syz-symbolize](https://github.com/google/syzkaller/blob/master/tools/syz-symbolize/symbolize.go) (part of [syzkaller](https://github.com/google/syzkaller)) or [kasan_symbolize.py](https://github.com/google/sanitizers/blob/master/address-sanitizer/tools/kasan_symbolize.py).
 
-# Building And Running
-
-## Kernel
+## Building And Running
 
 Build kernel with ktsan:
 ``` bash
@@ -90,7 +90,13 @@ To run Trinity:
 ssh -i ssh/id_rsa -p 10022 -o "StrictHostKeyChecking no" root@localhost "trinity --dangerous -q -m -C 16"
 ```
 
-# Future Implementation Ideas
+## Implementation
+
+KTSAN adapts the data-race detection algorithm of user-space [ThreadSanitizer](https://github.com/google/sanitizers/wiki/ThreadSanitizerAlgorithm) (version 2, don't confuse with [version 1](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/35604.pdf)) to the Linux kernel.
+
+Some details can be found [here](https://docs.google.com/presentation/d/1OsihHNut6E26ACTnT-GplQrdJuByRPNqUmN0HkqurIM/edit?usp=sharing) or (in Russian) [here](http://w27001.vdi.mipt.ru/wp/wp-content/uploads/2017/03/%D0%9A%D0%9E%D0%9D%D0%9E%D0%92%D0%90%D0%9B%D0%9E%D0%92-%D0%90%D0%9D%D0%94%D0%A0%D0%95%D0%99.-%D0%90%D0%92%D0%A2%D0%9E%D0%9C%D0%90%D0%A2%D0%98%D0%A7%D0%95%D0%A1%D0%9A%D0%98%D0%99-%D0%9F%D0%9E%D0%98%D0%A1%D0%9A-%D0%A1%D0%9E%D0%A1%D0%A2%D0%9E%D0%AF%D0%9D%D0%98%D0%99-%D0%93%D0%9E%D0%9D%D0%9E%D0%9A-%D0%92-%D0%AF%D0%94%D0%A0%D0%95-%D0%9E%D0%A1-LINUX.pdf).
+
+## Future Implementation Ideas
 
 * Make some internal structures per CPU instead of per thread (VC cache, what else?). VCs themselves stay per thread.
 
