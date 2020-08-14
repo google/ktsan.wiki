@@ -18,7 +18,7 @@ We have a `public syzbot instance <https://syzkaller.appspot.com/upstream?manage
 Upstream Fixes of Data Races found by KCSAN
 -------------------------------------------
 
-This is a list of known upstream fixes due to data races found by KCSAN. Last updated: Feb 21, 2020.
+This is a list of known upstream fixes due to data races found by KCSAN. Last updated: Aug 14, 2020.
 
 * `fat: don't allow to mount if the FAT length == 0 <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=b1b65750b8db67834482f758fc385bfa7560d228>`_ | `lkml <https://lkml.kernel.org/r/0000000000000cfff005a26226ce@google.com>`_
 * `rcu: Add *_ONCE() and data_race() to rcu_node ->exp_tasks plus locking <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=314eeb43e5f22856b281c91c966e51e5782a3498>`_
