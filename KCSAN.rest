@@ -20,6 +20,11 @@ Upstream Fixes of Data Races found by KCSAN
 
 This is a list of known upstream fixes due to data races found by KCSAN. Last updated: Feb 21, 2020.
 
+* `fat: don't allow to mount if the FAT length == 0 <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=b1b65750b8db67834482f758fc385bfa7560d228>`_ | `lkml <https://lkml.kernel.org/r/0000000000000cfff005a26226ce@google.com>`_
+* `rcu: Add *_ONCE() and data_race() to rcu_node ->exp_tasks plus locking <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=314eeb43e5f22856b281c91c966e51e5782a3498>`_
+* `tcp: annotate sk->sk_rcvbuf lockless reads <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=ebb3b78db7bf842270a46fd4fe7cc45c78fa5ed6>`_
+* `ALSA: seq: Avoid concurrent access to queue flags <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=bb51e669fa49feb5904f452b2991b240ef31bc97>`_ | `syzbot <https://syzkaller.appspot.com/bug?id=7f6dc75cdfdaa26c6ba5c170063af241807683f6>`_ 
+* `ALSA: seq: Fix concurrent access to queue current tick/time <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=dc7497795e014d84699c3b8809ed6df35352dd74>`_
 * `mm: annotate a data race in page_zonenum() <https://lore.kernel.org/patchwork/patch/1194300/>`_
 * `mm/mempool: fix a data race in mempool_free() <https://lore.kernel.org/patchwork/patch/1192684/>`_
 * `ext4: fix a data race in EXT4_I(inode)->i_disksize <https://lore.kernel.org/patchwork/patch/1190562/>`_
