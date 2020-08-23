@@ -10,7 +10,7 @@ The LWN article series "Concurrency bugs should fear the big bad data-race detec
 * https://lwn.net/Articles/816850/
 * https://lwn.net/Articles/816854/
 
-Talk slides:
+Talks:
 
 * `Linux Plumbers Conference 2020 <https://github.com/google/ktsan/raw/kcsan/LPC2020-KCSAN.pdf>`_
 
