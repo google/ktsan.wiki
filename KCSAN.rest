@@ -22,8 +22,25 @@ We have a `public syzbot instance <https://syzkaller.appspot.com/upstream?manage
 Upstream Fixes of Data Races found by KCSAN
 -------------------------------------------
 
-This is a list of known upstream fixes due to data races found by KCSAN. Last updated: Aug 14, 2020.
+This is a non-exhaustive list of some fixes for data races found by KCSAN.
+Last updated: Aug 23, 2021.
 
+* `perf: Fix data race between pin_count increment/decrement <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=6c605f8371159432ec61cbb1488dcf7ad24ad19a>`_
+* `io_uring: fix data race to avoid potential NULL-deref <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=b16ef427adf31fb4f6522458d37b3fe21d6d03b8>`_
+* `timers: Move clearing of base::timer_running under base:: Lock <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=bb7262b295472eb6858b5c49893954794027cd84>`_
+* `net: igmp: fix data-race in igmp_ifc_timer_expire() <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=4a2b285e7e103d4d6c6ed3e5052a0ff74a5d7f15>`_
+* `udp: annotate data races around unix_sk(sk)->gso_size <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=18a419bad63b7f68a1979e28459782518e7b6bbe>`_
+* `net: annotate data race around sk_ll_usec <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=0dbffbb5335a1e3aa6855e4ee317e25e669dd302>`_
+* `net/af_unix: fix a data-race in unix_dgram_sendmsg / unix_release_sock <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=a494bd642d9120648b06bb7d28ce6d05f55a7819>`_
+* `net/packet: annotate accesses to po->ifindex <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=e032f7c9c7cefffcfb79b9fc16c53011d2d9d11f>`_
+* `net/packet: annotate accesses to po->bind <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=c7d2ef5dd4b03ed0ee1d13bc0c55f9cf62d49bd6>`_
+* `inet: annotate date races around sk->sk_txhash <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=b71eaed8c04f72a919a9c44e83e4ee254e69e7f3>`_
+* `net: annotate data race in sock_error() <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=f13ef10059ccf5f4ed201cd050176df62ec25bb8>`_
+* `inet: annotate data race in inet_send_prepare() and inet_dgram_connect() <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=dcd01eeac14486b56a790f5cce9b823440ba5b34>`_
+* `bpf_lru_list: Read double-checked variable once without lock <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=6df8fb83301d68ea0a0c0e1cbcc790fcc333ed12>`_
+* `ALSA: rawmidi: Access runtime->avail always in spinlock <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=88a06d6fd6b369d88cec46c62db3e2604a2f50d5>`_
+* `ALSA: seq: Use bool for snd_seq_queue internal flags <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=4ebd47037027c4beae99680bff3b20fdee5d7c1e>`_
+* `mm/page_counter: fix various data races at memsw <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=6e4bd50f3888fa8fea8bc66a0ad4ad5f1c862961>`_
 * `fat: don't allow to mount if the FAT length == 0 <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=b1b65750b8db67834482f758fc385bfa7560d228>`_ | `lkml <https://lkml.kernel.org/r/0000000000000cfff005a26226ce@google.com>`_
 * `rcu: Add *_ONCE() and data_race() to rcu_node ->exp_tasks plus locking <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=314eeb43e5f22856b281c91c966e51e5782a3498>`_
 * `tcp: annotate sk->sk_rcvbuf lockless reads <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=ebb3b78db7bf842270a46fd4fe7cc45c78fa5ed6>`_
