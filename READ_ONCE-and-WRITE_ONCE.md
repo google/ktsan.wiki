@@ -1,1 +1,1 @@
-This page has been moved to https://github.com/google/kasan/blob/master/other/READ_WRITE_ONCE.md.
+This page has been moved to https://github.com/google/kernel-sanitizers/blob/master/other/READ_WRITE_ONCE.md.
