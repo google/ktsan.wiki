@@ -1,1 +1,1 @@
-This page has been moved to https://github.com/google/kernel-sanitizers/blob/master/KTSAN/FOUND_BUGS.md.
+This page has been moved to https://github.com/google/kernel-sanitizers/blob/master/ktsan/FOUND_BUGS.md.
